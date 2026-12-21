@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatForge FL — macOS 27 Liquid Glass Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       macOS 27 (GOLDEN GATE) LIQUID GLASS + FL STUDIO DESIGN SYSTEM
+       ===================================================================== */
+    :root {
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-blur: 28px;
+      --glass-alpha: 0.56;
+      --glass-strong-alpha: 0.76;
+      --accent-a: #38bdf8;
+      --accent-b: #a78bfa;
+      --accent-fl: #fb923c;
+      --accent-mint: #34d399;
+      --accent-rec: #fb7185;
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #050811;
+      --text-primary: #f1f5f9;
+      --text-secondary: rgba(226, 232, 240, 0.72);
+      --text-muted: rgba(148, 163, 184, 0.58);
+      --glass-rgb: 14, 21, 36;
+      --glass-strong-rgb: 10, 15, 28;
+      --glass-surface: rgba(255, 255, 255, 0.06);
+      --glass-surface-hover: rgba(255, 255, 255, 0.11);
+      --glass-inset: rgba(3, 7, 15, 0.54);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.72), 0 4px 16px rgba(0, 0, 0, 0.4);
+      --fl-step-a: rgba(255, 255, 255, 0.055);
+      --fl-step-b: rgba(139, 92, 246, 0.11);
+      --pill-active-bg: rgba(255, 255, 255, 0.94);
+      --pill-active-text: #050811;
+      --aurora-1: rgba(56, 189, 248, 0.24);
+      --aurora-2: rgba(139, 92, 246, 0.22);
+      --aurora-3: rgba(251, 146, 60, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #e7eef8;
+      --text-primary: #0f172a;
+      --text-secondary: rgba(15, 23, 42, 0.72);
+      --text-muted: rgba(51, 65, 85, 0.58);
+      --glass-rgb: 255, 255, 255;
+      --glass-strong-rgb: 255, 255, 255;
+      --glass-surface: rgba(255, 255, 255, 0.55);
+      --glass-surface-hover: rgba(255, 255, 255, 0.84);
+      --glass-inset: rgba(15, 23, 42, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-border-strong: rgba(15, 23, 42, 0.16);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+      --glass-shadow: 0 20px 46px -14px rgba(15, 23, 42, 0.15), 0 4px 14px rgba(15, 23, 42, 0.07);
+      --fl-step-a: rgba(15, 23, 42, 0.055);
+      --fl-step-b: rgba(124, 58, 237, 0.10);
+      --pill-active-bg: #0f172a;
+      --pill-active-text: #ffffff;
+      --aurora-1: rgba(56, 189, 248, 0.30);
+      --aurora-2: rgba(167, 139, 250, 0.24);
+      --aurora-3: rgba(251, 146, 60, 0.16);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      user-select: none;
+      transition: background 0.4s var(--spring), color 0.3s ease;
+    }
+
+    input, textarea, select { user-select: text; font-family: var(--font-ui); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    /* Drifting macOS 27 Golden Gate Aurora Wallpaper */
+    .aurora-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .aurora-orb {
+      position: absolute; border-radius: 999px; filter: blur(96px);
+      will-change: transform; animation: drift 24s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 54vw; height: 54vw; top: -18vw; left: -10vw; background: var(--aurora-1); }
+    .orb-2 { width: 48vw; height: 48vw; bottom: -16vw; right: -8vw; background: var(--aurora-2); animation-delay: -8s; animation-duration: 28s; }
+    .orb-3 { width: 34vw; height: 34vw; top: 34vh; left: 38vw; background: var(--aurora-3); animation-delay: -14s; animation-duration: 32s; }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4vw, 3vh, 0) scale(1.07); }
+      100% { transform: translate3d(-3vw, -4vh, 0) scale(0.95); }
+    }
+
+    /* Core Liquid Glass Surfaces */
+    .glass-window {
+      background: rgba(var(--glass-rgb), var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+      border-radius: 22px;
+      position: relative;
+    }
+    .glass-panel {
+      background: rgba(var(--glass-rgb), var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), 0 12px 32px -10px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      position: relative;
+    }
+    .glass-capsule {
+      background: rgba(var(--glass-strong-rgb), var(--glass-strong-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(195%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(195%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), 0 8px 24px -8px rgba(0, 0, 0, 0.32);
+      border-radius: 999px;
+    }
+    .glass-well {
+      background: var(--glass-inset);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+    }
+    .glass-btn {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      border-radius: 999px;
+      transition: transform 0.14s var(--spring), background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .glass-btn:hover { background: var(--glass-surface-hover); border-color: var(--glass-border-strong); }
+    .glass-btn:active { transform: scale(0.95); }
+
+    .glass-pill-active {
+      background: var(--pill-active-bg) !important;
+      color: var(--pill-active-text) !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .glass-input {
+      background: var(--glass-inset);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .glass-input:focus { border-color: var(--accent-a); }
+    select.glass-input option { background: #0f172a; color: #f8fafc; }
+
+    /* Tactile Glass Sliders */
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      background: var(--glass-inset);
+      border: 1px solid var(--glass-border);
+      height: 5px; border-radius: 999px; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: #ffffff; border: 1px solid rgba(0,0,0,0.14);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 0 0 2px rgba(56,189,248,0.45);
+      cursor: pointer; transition: transform 0.14s var(--spring);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
+    input[type="range"].accent-b::-webkit-slider-thumb { box-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 0 0 2px rgba(167,139,250,0.55); }
+    input[type="range"].accent-fl::-webkit-slider-thumb { box-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 0 0 2px rgba(251,146,60,0.55); }
+    input[type="range"].accent-mint::-webkit-slider-thumb { box-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 0 0 2px rgba(52,211,153,0.55); }
+    .v-fader { writing-mode: bt-lr; -webkit-appearance: slider-vertical; width: 18px; height: 120px; background: transparent; border: none; }
+
+    /* FL Studio Step Buttons */
+    .fl-step {
+      background: var(--fl-step-a);
+      border: 1px solid var(--glass-border);
+      border-radius: 7px;
+      transition: transform 0.1s var(--spring), background 0.12s ease, box-shadow 0.12s ease;
+    }
+    .fl-step.alt { background: var(--fl-step-b); }
+    .fl-step:active { transform: scale(0.9); }
+    .step-now {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.92), 0 0 16px rgba(56,189,248,0.7) !important;
+      z-index: 2;
+    }
+
+    /* MPC Pads */
+    .mpc-pad {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+      border-radius: 16px;
+      transition: transform 0.1s var(--spring), box-shadow 0.14s ease, filter 0.1s ease;
+    }
+    .mpc-pad.hit {
+      transform: scale(0.93);
+      filter: brightness(1.32);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.58), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.78); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 113, 133, 0); }
+    }
+    .rec-pulsing { animation: recPulse 1.15s infinite; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+  </style>
+</head>
+<body class="p-2 sm:p-3 flex flex-col min-h-screen">
+
+  <!-- Drifting macOS 27 Golden Gate Wallpaper -->
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Stack & Count-In Overlay -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="countin-overlay" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-md hidden items-center justify-center pointer-events-none">
+    <div class="glass-panel px-12 py-8 flex flex-col items-center">
+      <div id="countin-num" class="text-8xl font-bold tabular text-sky-400">4</div>
+      <div class="text-xs uppercase tracking-[0.22em] text-sec mt-2 font-semibold">Count-In</div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING macOS 27 LIQUID GLASS WINDOW FRAME
+       ===================================================================== -->
+  <div class="glass-window max-w-[1760px] w-full mx-auto flex-1 flex flex-col overflow-hidden">
+
+    <!-- 1. macOS 27 TITLE BAR + FL HINT BAR + APPEARANCE CONTROLS -->
+    <div class="px-3.5 py-2 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+      <!-- Traffic Lights + Brand + Sidebar Toggle -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5" data-hint="macOS 27 Window Controls">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f57] shadow-inner"></span>
+          <span class="w-3 h-3 rounded-full bg-[#febc2e] shadow-inner"></span>
+          <span class="w-3 h-3 rounded-full bg-[#28c840] shadow-inner"></span>
+        </div>
+        <button id="toggle-sidebar-btn" data-hint="Toggle FL Studio Browser Sidebar" class="glass-btn px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
+          <span class="hidden sm:inline">Browser</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-orange-400 via-sky-400 to-violet-500 flex items-center justify-center text-[11px] font-black text-slate-950 shadow">FL</div>
+          <span class="text-xs font-bold tracking-tight">BeatForge FL</span>
+          <span class="hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-400 border border-sky-400/25">macOS 27 Liquid Glass</span>
+        </div>
+      </div>
+
+      <!-- Live FL Studio Hint Bar -->
+      <div id="fl-hint-bar" class="hidden lg:flex items-center gap-2 glass-well px-3 py-1 text-[11px] text-sec max-w-md truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span>
+        <span id="fl-hint-text" class="truncate">Hover over any control, channel, or knob for FL Studio tips.</span>
+      </div>
+
+      <!-- macOS 27 Glass Clarity Slider + Theme Toggle + Rights + Export -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="hidden sm:flex items-center gap-1.5 glass-well px-2.5 py-1 text-[10px]" data-hint="macOS 27 Glass Clarity: Clear Liquid Glass ↔ High-Legibility Frosted">
+          <span class="text-mut font-semibold">Clarity</span>
+          <input id="glass-clarity-slider" type="range" min="25" max="92" value="56" class="w-16" />
+        </div>
+        <button id="theme-toggle-btn" data-hint="Toggle Dark Obsidian / Light Frosted Daylight Glass" class="glass-btn w-7 h-7 flex items-center justify-center">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+        <button id="rights-open-btn" data-hint="100% Synthesized Commercial Ownership & Rights Certificate" class="glass-btn px-2.5 py-1 text-[11px] font-semibold text-emerald-400 border-emerald-400/30">100% Rights</button>
+        <button id="export-btn" data-hint="Render & Download 16-Bit Stereo WAV Master or Stems" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 text-slate-950 font-bold text-[11px] shadow hover:brightness-110 transition">Export WAV</button>
+      </div>
+    </div>
+
+    <!-- 2. FL STUDIO TOP TRANSPORT & WINDOW TOOLBAR -->
+    <div class="px-3.5 py-2 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+      <!-- Transport Capsule -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex p-0.5 rounded-full glass-well" data-hint="PAT plays active pattern; SONG plays 16-Bar Playlist">
+          <button id="mode-pat-btn" class="px-2.5 py-1 rounded-full text-[10px] font-bold glass-pill-active">PAT</button>
+          <button id="mode-song-btn" class="px-2.5 py-1 rounded-full text-[10px] font-bold text-sec">SONG</button>
+        </div>
+
+        <button id="play-btn" data-hint="Play / Pause Transport (Spacebar)" class="px-3.5 py-1.5 rounded-full bg-orange-400 hover:bg-orange-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z"/></svg>
+          <span id="play-text">Play</span>
+        </button>
+
+        <button id="stop-btn" data-hint="Stop Transport & Reset Playhead" class="glass-btn w-7 h-7 flex items-center justify-center">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2"/></svg>
+        </button>
+
+        <button id="rec-btn" data-hint="Record Synced Microphone Vocals" class="glass-btn px-2.5 py-1 text-[11px] font-bold text-rose-400 border-rose-400/35 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span><span id="rec-text">Rec</span>
+        </button>
+
+        <button id="metro-btn" data-hint="Toggle Metronome Click" class="glass-btn w-7 h-7 flex items-center justify-center text-sec text-xs font-bold">M</button>
+        <button id="loop-btn" data-hint="Loop Recording / Playback (Active)" class="glass-btn w-7 h-7 flex items-center justify-center text-sky-400 text-xs font-bold">↻</button>
+
+        <div id="lcd-display" data-hint="Bar : Beat : Step Timecode" class="glass-well px-2.5 py-1 text-xs font-bold tabular text-orange-400 min-w-[70px] text-center">01:1:01</div>
+
+        <div class="glass-well px-2 py-1 flex items-center gap-1" data-hint="Tempo in Beats Per Minute (60–200)">
+          <span class="text-[10px] text-mut font-semibold">BPM</span>
+          <input id="bpm-input" type="number" min="60" max="200" value="98" class="w-10 bg-transparent text-xs font-bold tabular text-center focus:outline-none" />
+          <button id="tap-tempo-btn" class="glass-btn px-1.5 py-0.5 text-[9px] font-bold">TAP</button>
+        </div>
+
+        <div class="glass-well px-2 py-1 flex items-center gap-1 text-[11px]" data-hint="Active FL Pattern (Pat 1 – Pat 8)">
+          <span class="text-[10px] text-mut font-semibold">PAT</span>
+          <select id="pat-select" class="bg-transparent font-bold text-sky-400 focus:outline-none cursor-pointer">
+            <option value="0">Pat 1</option><option value="1">Pat 2</option><option value="2">Pat 3</option><option value="3">Pat 4</option>
+            <option value="4">Pat 5</option><option value="5">Pat 6</option><option value="6">Pat 7</option><option value="7">Pat 8</option>
+          </select>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-1 glass-well px-2 py-1 text-[11px]" data-hint="Master Key & Scale (Locks Piano Roll & Vocal Auto-Tune)">
+          <select id="master-key" class="bg-transparent font-bold focus:outline-none cursor-pointer">
+            <option>C</option><option>C#</option><option selected>D</option><option>D#</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>G#</option><option>A</option><option>A#</option><option>B</option>
+          </select>
+          <select id="master-scale" class="bg-transparent font-semibold text-sky-400 focus:outline-none cursor-pointer">
+            <option value="minor" selected>Minor</option><option value="major">Major</option><option value="harmonicMinor">Harmonic</option>
+            <option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="bhairavi">Punjabi Bhairav</option>
+          </select>
+        </div>
+
+        <div class="hidden 2xl:flex items-center gap-1.5 glass-well px-2.5 py-1 text-[10px]" data-hint="Groove Swing Amount">
+          <span class="text-mut">Swing</span>
+          <input id="swing-slider" type="range" min="0" max="60" value="16" class="w-12 accent-fl" />
+          <span id="swing-val" class="tabular font-bold text-orange-400 w-6">16%</span>
+        </div>
+
+        <canvas id="spec-canvas" width="110" height="24" class="hidden lg:block rounded-full glass-well px-1" data-hint="Live Master Spectrum Analyzer"></canvas>
+
+        <div class="hidden xl:flex items-center gap-1 glass-well px-2 py-1 text-[10px]" data-hint="Master Output Volume">
+          <span class="text-mut">Vol</span>
+          <input id="master-vol" type="range" min="0" max="1.25" step="0.01" value="0.9" class="w-12 accent-mint" />
+        </div>
+      </div>
+
+      <!-- FL Studio Quick Window Toggle Pills -->
+      <nav class="glass-capsule p-0.5 flex items-center gap-0.5 overflow-x-auto max-w-full">
+        <button data-view="rack" data-hint="FL Studio Channel Rack & Step Sequencer" class="daw-tab px-3 py-1 rounded-full text-[11px] font-bold glass-pill-active whitespace-nowrap">Channel Rack</button>
+        <button data-view="pianoroll" data-hint="FL Studio Piano Roll & Chord Stamps" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">Piano Roll</button>
+        <button data-view="playlist" data-hint="16-Bar FL Arrangement Playlist" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">Playlist</button>
+        <button data-view="mixer" data-hint="FL Studio Pro Mixer & FX Slot Rack" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">Mixer</button>
+        <button data-view="custom" data-hint="Custom Beat Maker: 16-Pad MPC & Demo vs. Custom Beats" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">Custom Beat Maker</button>
+        <button data-view="vocals" data-hint="Vocal Recording Studio & Real Working Auto-Tune DSP" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">Vocals &amp; Auto-Tune</button>
+        <button data-view="ai" data-hint="Gemini AI Beat Composer & Multilingual Lyric Writer" class="daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap">AI Studio</button>
+      </nav>
+    </div>
+
+    <!-- 3. MAIN BODY: FL STUDIO LEFT BROWSER SIDEBAR + WORKSPACE -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+
+      <!-- LEFT BROWSER SIDEBAR (FLOATING GLASS PLATTER) -->
+      <aside id="fl-sidebar" class="w-full lg:w-[295px] shrink-0 border-b lg:border-b-0 lg:border-r border-white/10 p-2.5 flex flex-col gap-2 max-h-[380px] lg:max-h-none overflow-hidden">
+        <div class="flex p-0.5 rounded-full glass-well text-[11px]">
+          <button data-btab="inst" class="btab-btn flex-1 py-1 rounded-full font-bold glass-pill-active">Instruments</button>
+          <button data-btab="demos" class="btab-btn flex-1 py-1 rounded-full font-semibold text-sec">Demo Beats</button>
+          <button data-btab="custom" class="btab-btn flex-1 py-1 rounded-full font-semibold text-sec">Custom</button>
+        </div>
+
+        <input id="browser-search" type="text" placeholder="Search 100+ instruments & beats..." class="glass-input px-3 py-1.5 text-xs w-full" />
+
+        <div id="browser-subbar" class="flex items-center justify-between gap-1 text-[10px]"></div>
+
+        <div id="browser-list" class="flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1"></div>
+      </aside>
+
+      <!-- RIGHT WORKSPACE AREA -->
+      <main class="flex-1 p-3 overflow-y-auto flex flex-col gap-3 min-w-0">
+
+        <!-- ==================== VIEW 1: FL STUDIO CHANNEL RACK ==================== -->
+        <section id="view-rack" class="daw-view flex flex-col gap-3">
+          <!-- Dual-Beat Layer Bar (Play Deck A + Deck B Simultaneously) -->
+          <div class="glass-panel p-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-orange-400/20 text-orange-400 border border-orange-400/30 text-[10px] font-bold">DECK A (RACK)</span>
+              <span id="deckA-title" class="text-xs font-bold truncate max-w-[170px]">Mxrci Signature Bounce</span>
+              <span class="text-mut text-xs">+</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-400/20 text-violet-400 border border-violet-400/30 text-[10px] font-bold">DECK B (LAYER)</span>
+              <span id="deckB-title" class="text-xs font-bold text-violet-300 truncate max-w-[170px]">None (Load Demo/Custom)</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap text-[11px]">
+              <div class="flex items-center gap-1.5 glass-well px-2.5 py-1" data-hint="Mix Crossfader between Deck A (Main Rack) and Deck B (Layered Beat)">
+                <span class="text-orange-400 font-bold">A</span>
+                <input id="ab-xfade" type="range" min="0" max="100" value="50" class="w-20 accent-b" />
+                <span class="text-violet-400 font-bold">B</span>
+              </div>
+              <button id="deckB-mute" data-hint="Mute Layered Deck B" class="glass-btn px-2 py-1 text-[10px] font-bold">B Mute</button>
+              <select id="deckB-stem" data-hint="Filter Deck B Stems (All / Drums Only / Melody Only)" class="glass-input px-2 py-1 text-[10px] font-semibold">
+                <option value="all">B: All</option><option value="drums">B: Drums</option><option value="melody">B: Melody</option>
+              </select>
+              <button id="deckB-clear" data-hint="Clear Layered Deck B" class="glass-btn px-2 py-1 text-[10px] text-rose-400">Clear B</button>
+            </div>
+          </div>
+
+          <!-- Channel Rack Header Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex p-0.5 rounded-full glass-well text-[11px]" data-hint="Switch between 16-Step and 32-Step FL Sequencer">
+                <button data-steps="16" class="step-len-btn px-2.5 py-0.5 rounded-full font-bold glass-pill-active">16 Steps</button>
+                <button data-steps="32" class="step-len-btn px-2.5 py-0.5 rounded-full font-semibold text-sec">32 Steps</button>
+              </div>
+              <button id="toggle-graph-btn" data-hint="Toggle FL Studio Graph Editor (Per-Step Velocity & Pitch)" class="glass-btn px-3 py-1 text-[11px] font-semibold text-sky-400 border-sky-400/30">Graph Editor</button>
+              <span class="text-[11px] text-mut hidden xl:inline">Shift+Click or Right-Click Closed Hat for 3x Roll &bull; Click channel name to audition</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="rack-clear-pat" data-hint="Clear all steps in the current Pattern" class="glass-btn px-2.5 py-1 text-[11px] text-rose-400">Clear Pat</button>
+              <button id="rack-save-custom" data-hint="Save current Channel Rack as a Custom Beat" class="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 font-bold text-[11px]">Save to Custom</button>
+            </div>
+          </div>
+
+          <!-- Channel Rows Container -->
+          <div id="channel-rack-list" class="glass-panel p-2.5 flex flex-col gap-1.5 overflow-x-auto"></div>
+
+          <!-- FL Graph Editor Drawer (Velocity & Pitch) -->
+          <div id="fl-graph-drawer" class="hidden glass-panel p-3 flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-bold text-sky-400">FL Graph Editor</span>
+                <span id="graph-ch-name" class="text-sec font-semibold">Kick</span>
+              </div>
+              <div class="flex p-0.5 rounded-full glass-well text-[10px]">
+                <button data-gmode="vel" class="gmode-btn px-2.5 py-0.5 rounded-full font-bold glass-pill-active">Velocity</button>
+                <button data-gmode="pitch" class="gmode-btn px-2.5 py-0.5 rounded-full font-semibold text-sec">Pitch</button>
+              </div>
+            </div>
+            <div id="graph-bars" class="grid gap-1.5 h-24 items-end glass-well p-2"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: FL STUDIO PIANO ROLL ==================== -->
+        <section id="view-pianoroll" class="daw-view hidden glass-panel p-3.5 flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-sky-400">Piano Roll</span>
+              <select id="pr-channel-select" class="glass-input px-2.5 py-1 text-xs font-bold"></select>
+              <div class="flex p-0.5 rounded-full glass-well text-[10px]">
+                <button data-chord="single" class="pr-chord-btn px-2 py-0.5 rounded-full font-bold glass-pill-active">1 Note</button>
+                <button data-chord="min" class="pr-chord-btn px-2 py-0.5 rounded-full font-semibold text-sec">Minor</button>
+                <button data-chord="maj" class="pr-chord-btn px-2 py-0.5 rounded-full font-semibold text-sec">Major</button>
+                <button data-chord="min7" class="pr-chord-btn px-2 py-0.5 rounded-full font-semibold text-sec">Min7</button>
+                <button data-chord="punjabi" class="pr-chord-btn px-2 py-0.5 rounded-full font-semibold text-sec">Punjabi</button>
+              </div>
+              <button id="pr-slide-btn" class="glass-btn px-2.5 py-1 text-[11px] font-semibold">Slide/Glide: Off</button>
+            </div>
+            <button id="pr-clear-btn" class="glass-btn px-2.5 py-1 text-[11px] text-rose-400">Clear Notes</button>
+          </div>
+          <div class="overflow-auto max-h-[420px] glass-well">
+            <div id="piano-roll-grid" class="min-w-[740px]"></div>
+          </div>
+          <div class="glass-well p-2">
+            <div class="text-[10px] text-mut font-semibold mb-1">Step Velocity Lane (Click to adjust)</div>
+            <div id="pr-vel-lane" class="grid grid-cols-16 gap-1 h-12 items-end" style="grid-template-columns:repeat(16,minmax(0,1fr))"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: 16-BAR FL PLAYLIST ==================== -->
+        <section id="view-playlist" class="daw-view hidden glass-panel p-3.5 flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">16-Bar FL Arrangement Playlist</h2>
+              <p class="text-[11px] text-sec">Paint Pattern blocks, Deck B Layer, &amp; Vocal clips, then switch Transport to <strong>SONG</strong>.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="auto-arrange-btn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-orange-400 to-sky-400 text-slate-950 font-bold text-xs">1-Click Auto-Arrange</button>
+              <button id="clear-playlist-btn" class="glass-btn px-3 py-1.5 text-xs">Clear</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto glass-well p-3">
+            <div id="playlist-grid" class="min-w-[840px] flex flex-col gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: FL STUDIO PRO MIXER + FX SLOT RACK ==================== -->
+        <section id="view-mixer" class="daw-view hidden grid-cols-1 xl:grid-cols-12 gap-3">
+          <div class="xl:col-span-9 glass-panel p-3.5 flex flex-col gap-2.5 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">FL Studio Pro Mixer</h2>
+              <span class="text-[11px] text-mut">Live Peak dB Meters &bull; Vertical Faders &bull; Pan</span>
+            </div>
+            <div class="overflow-x-auto pb-2"><div id="mixer-strips" class="flex gap-2 min-w-max"></div></div>
+          </div>
+          <!-- Right-hand FL FX Slot Rack -->
+          <div class="xl:col-span-3 glass-panel p-3.5 flex flex-col gap-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">Master FX Slot Rack</h3>
+            <div class="glass-well p-2.5 flex flex-col gap-2 text-xs">
+              <div class="flex items-center justify-between"><span class="font-bold text-emerald-400">Slot 1: 808 Heavy Punch</span><button id="fx-punch-btn" class="glass-btn px-2 py-0.5 text-[10px] font-bold text-emerald-400">ON</button></div>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">808 Drive</span><input id="fx-drive" type="range" min="0" max="100" value="48" class="flex-1 accent-fl" /><span id="fx-drive-v" class="tabular w-7 text-right">48%</span></label>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">Sub Boost</span><input id="fx-sub" type="range" min="0" max="12" step="0.5" value="4.5" class="flex-1" /><span id="fx-sub-v" class="tabular w-9 text-right">+4.5</span></label>
+            </div>
+            <div class="glass-well p-2.5 flex flex-col gap-2 text-xs">
+              <span class="font-bold text-sky-400">Slot 2: 3-Band Master EQ</span>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">Low</span><input id="fx-eq-lo" type="range" min="-10" max="10" value="2" class="flex-1" /></label>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">Mid</span><input id="fx-eq-mid" type="range" min="-10" max="10" value="0" class="flex-1" /></label>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">High</span><input id="fx-eq-hi" type="range" min="-10" max="10" value="2" class="flex-1" /></label>
+            </div>
+            <div class="glass-well p-2.5 flex flex-col gap-2 text-xs">
+              <span class="font-bold text-violet-400">Slot 3: Studio Reverb &amp; Delay</span>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">Reverb</span><input id="fx-rev" type="range" min="0" max="0.8" step="0.02" value="0.28" class="flex-1 accent-b" /></label>
+              <label class="flex items-center gap-2"><span class="w-16 text-mut">Delay</span><input id="fx-del" type="range" min="0" max="0.6" step="0.02" value="0.12" class="flex-1 accent-b" /></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: CUSTOM BEAT MAKER (DEMO vs. CUSTOM SHOWCASE) ==================== -->
+        <section id="view-custom" class="daw-view hidden grid-cols-1 xl:grid-cols-12 gap-3">
+          <!-- Left: 16-Pad Liquid Glass MPC & Live Tap Recorder -->
+          <div class="xl:col-span-6 glass-panel p-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold">16-Pad MPC &amp; Live Tap Beat Maker</h2>
+                <p class="text-[11px] text-mut">Tap pads or keys 1-4, Q-R, A-F, Z-V &bull; Quantizes live into Channel Rack</p>
+              </div>
+              <button id="mpc-rec-btn" class="glass-btn px-3 py-1.5 text-xs font-bold text-rose-400 border-rose-400/35 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span><span>LIVE TAP REC</span>
+              </button>
+            </div>
+
+            <div id="mpc-pad-grid" class="grid grid-cols-4 gap-2"></div>
+
+            <!-- Groove Tools & Save as Custom Beat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="glass-well p-2.5 flex flex-col gap-2">
+                <span class="font-bold text-sky-400">Euclidean &amp; Quick Builders</span>
+                <div class="flex items-center gap-1.5">
+                  <select id="euc-ch-sel" class="glass-input px-2 py-1 text-[11px] flex-1 min-w-0"></select>
+                  <input id="euc-pulses" type="number" min="1" max="16" value="5" class="w-11 glass-input px-1 py-1 text-center tabular" title="Pulses" />
+                  <button id="euc-apply-btn" class="glass-btn px-2.5 py-1 font-bold text-sky-400">Euclid</button>
+                </div>
+                <div class="flex gap-1.5 text-[10px]">
+                  <button id="cb-blank-btn" class="flex-1 glass-btn py-1 font-semibold">Blank Beat</button>
+                  <button id="cb-rand-btn" class="flex-1 glass-btn py-1 font-semibold text-orange-400">Randomize</button>
+                </div>
+              </div>
+
+              <div class="glass-well p-2.5 flex flex-col gap-2">
+                <span class="font-bold text-emerald-400">Save as Custom Beat</span>
+                <div class="flex gap-1.5">
+                  <input id="cb-name-in" type="text" placeholder="My Beat Name..." class="glass-input px-2 py-1 flex-1 min-w-0" />
+                  <input id="cb-genre-in" type="text" value="Custom" class="glass-input px-2 py-1 w-20" />
+                </div>
+                <button id="cb-save-btn" class="w-full py-1.5 rounded-full bg-emerald-400 text-slate-950 font-bold">Save Custom Beat</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Side-by-Side Demo Beats vs. My Custom Beats Showcase -->
+          <div class="xl:col-span-6 glass-panel p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold">Demo Beats vs. My Custom Beats</h2>
+              <div class="flex gap-1 text-[10px]">
+                <button id="cb-export-pack" class="glass-btn px-2.5 py-1 font-semibold">Export Pack</button>
+                <label class="glass-btn px-2.5 py-1 font-semibold cursor-pointer">Import<input id="cb-import-pack" type="file" accept=".json" class="hidden" /></label>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1 min-h-[340px]">
+              <div class="glass-well p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between"><span class="text-xs font-bold text-sky-400">Demo Beats (100+)</span><span class="text-[10px] text-mut">Remix or Layer</span></div>
+                <div id="showcase-demos" class="flex-1 overflow-y-auto max-h-[340px] flex flex-col gap-1.5 pr-1"></div>
+              </div>
+              <div class="glass-well p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between"><span class="text-xs font-bold text-emerald-400">My Custom Beats</span><span class="text-[10px] text-mut">Saved Locally</span></div>
+                <div id="showcase-customs" class="flex-1 overflow-y-auto max-h-[340px] flex flex-col gap-1.5 pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: VOCALS & AUTO-TUNE DSP ==================== -->
+        <section id="view-vocals" class="daw-view hidden grid-cols-1 xl:grid-cols-12 gap-3">
+          <div class="xl:col-span-5 glass-panel p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-emerald-400">Vocal Auto-Tune DSP</h2>
+                <p class="text-[11px] text-mut">Autocorrelation pitch lock to Master Key &amp; Scale</p>
+              </div>
+              <button id="at-power-btn" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">ON</button>
+            </div>
+            <div class="glass-well p-3 flex flex-col items-center gap-1">
+              <canvas id="autotune-dial" width="260" height="106" class="w-full max-w-[260px] h-[106px]"></canvas>
+              <div class="w-full flex justify-between text-xs tabular px-2">
+                <span class="text-sec">In <strong id="at-in-note">--</strong></span>
+                <span class="text-sky-400 font-bold" id="at-cents">0c</span>
+                <span class="text-sec">Out <strong id="at-out-note" class="text-emerald-400">--</strong></span>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2"><span class="w-24 text-sec">Retune Speed</span><input id="at-speed" type="range" min="0" max="100" value="10" class="flex-1 accent-mint" /><span id="at-speed-val" class="tabular w-11 text-right text-emerald-400">10ms</span></label>
+              <label class="flex items-center gap-2"><span class="w-24 text-sec">Strength</span><input id="at-strength" type="range" min="0" max="100" value="100" class="flex-1 accent-mint" /><span id="at-strength-val" class="tabular w-11 text-right text-emerald-400">100%</span></label>
+              <label class="flex items-center gap-2"><span class="w-24 text-sec">Pitch Shift</span><input id="at-shift" type="range" min="-12" max="12" value="0" class="flex-1 accent-b" /><span id="at-shift-val" class="tabular w-11 text-right text-violet-400">0 st</span></label>
+            </div>
+            <button id="at-apply-all-btn" class="w-full py-2 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs">Bake Auto-Tune to All Takes</button>
+          </div>
+
+          <div class="xl:col-span-7 glass-panel p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold">Vocal Recorder &amp; Studio FX</h2>
+                <p class="text-[11px] text-mut">Record synced vocals or test immediately with Demo Vocal</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="load-demo-vocal-btn" class="glass-btn px-3 py-1.5 text-xs font-bold text-violet-400 border-violet-400/35">Load Demo Vocal</button>
+                <button id="vocal-rec-btn" class="px-4 py-1.5 rounded-full bg-rose-500 text-white text-xs font-bold">Record Take</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 glass-well p-2.5 text-xs items-center">
+              <label class="flex items-center gap-2 text-sec"><input id="countin-check" type="checkbox" checked class="accent-sky-400" />4-Beat Count-In</label>
+              <label class="flex items-center gap-2"><span class="text-mut">Latency</span><input id="latency-ms" type="range" min="0" max="250" step="5" value="40" class="flex-1" /><span id="latency-ms-val" class="tabular text-sky-400 w-10 text-right">40ms</span></label>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-vfx="comp" class="vfx-btn glass-btn px-3 py-1 text-xs font-bold text-sky-400 border-sky-400/35">Vocal Comp</button>
+              <button data-vfx="eq" class="vfx-btn glass-btn px-3 py-1 text-xs font-bold text-sky-400 border-sky-400/35">Presence EQ</button>
+              <button data-vfx="reverb" class="vfx-btn glass-btn px-3 py-1 text-xs font-bold text-sky-400 border-sky-400/35">Glass Reverb</button>
+              <button data-vfx="delay" class="vfx-btn glass-btn px-3 py-1 text-xs font-semibold text-sec">Sync Delay</button>
+            </div>
+            <div id="vocal-takes-container" class="flex flex-col gap-2 max-h-[250px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: GEMINI AI STUDIO ==================== -->
+        <section id="view-ai" class="daw-view hidden grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="glass-panel p-4 flex flex-col gap-3">
+            <h2 class="text-sm font-bold text-sky-400">Gemini AI Beat Composer</h2>
+            <p class="text-xs text-sec">Describe any style, BPM, or instruments to generate a complete 12-channel beat directly into the Channel Rack.</p>
+            <textarea id="ai-beat-input" rows="4" placeholder="e.g., Dark Mxrci Punjabi 808 trap with violin hook, dhol tap, and crisp hats at 138 BPM..." class="glass-input p-3 text-xs resize-none"></textarea>
+            <div class="flex gap-2">
+              <button id="ai-gen-beat-btn" class="flex-1 py-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 text-slate-950 font-bold text-xs">Generate into Channel Rack</button>
+              <button id="ai-gen-save-btn" class="glass-btn px-3.5 py-2 text-xs font-bold text-emerald-400">Generate &amp; Save Custom</button>
+            </div>
+          </div>
+          <div class="glass-panel p-4 flex flex-col gap-3">
+            <h2 class="text-sm font-bold text-violet-400">Gemini AI Hook &amp; Lyric Writer</h2>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <select id="ai-lyric-lang" class="glass-input px-2.5 py-1.5">
+                <option>Punjabi (Romanized)</option><option>Punjabi (Gurmukhi)</option><option>Hinglish</option><option>Hindi</option><option>English Hip-Hop</option>
+              </select>
+              <input id="ai-lyric-topic" type="text" placeholder="Topic / Mood..." class="glass-input px-2.5 py-1.5" />
+            </div>
+            <button id="ai-gen-lyrics-btn" class="w-full py-2 rounded-full glass-btn font-bold text-xs text-violet-400 border-violet-400/35">Write Hook &amp; Verse</button>
+            <div class="relative flex-1">
+              <pre id="ai-lyrics-out" class="glass-well p-3 text-xs font-sans whitespace-pre-wrap max-h-52 overflow-y-auto text-sec">Your AI-written lyrics will appear here...</pre>
+              <button id="ai-copy-lyrics" class="absolute top-2 right-2 glass-btn px-2 py-0.5 text-[10px] font-bold">Copy</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS: EXPORT WAV & 100% RIGHTS -->
+  <div id="export-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Export 16-Bit Stereo WAV</h3><button id="close-export-btn" class="glass-btn w-7 h-7">&times;</button></div>
+      <input id="exp-filename" type="text" value="BeatForge_FL_Master" class="glass-input px-3 py-2 text-xs" />
+      <select id="exp-source" class="glass-input px-3 py-2 text-xs">
+        <option value="pat4">Current Pattern + Deck B (4 Bars)</option><option value="song">Full 16-Bar Playlist Arrangement</option>
+      </select>
+      <div class="flex flex-col gap-2 text-xs">
+        <button id="exp-full-btn" class="py-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 text-slate-950 font-bold">Export Full Mix (Beat + Deck B + Vocals)</button>
+        <button id="exp-inst-btn" class="glass-btn py-2 font-semibold">Instrumental Only</button>
+        <button id="exp-vox-btn" class="glass-btn py-2 font-semibold text-emerald-400 border-emerald-400/30">Auto-Tuned Vocals Only</button>
+      </div>
+      <p id="exp-status" class="text-center text-xs text-sky-400 hidden">Rendering offline WAV...</p>
+    </div>
+  </div>
+
+  <div id="rights-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-lg w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-emerald-400">100% Synth &amp; Commercial Rights</h3><button id="close-rights-btn" class="glass-btn w-7 h-7">&times;</button></div>
+      <p class="text-xs text-sec leading-relaxed">All <strong>100+ instruments</strong>, <strong>100+ Demo Beats</strong>, and your custom compositions in BeatForge FL are 100% mathematically synthesized via the Web Audio API with zero copyrighted third-party samples. You own 100% commercial royalty-free rights to your beats, vocal recordings, and exported WAV masters.</p>
+      <div class="flex gap-2">
+        <button id="download-cert-btn" class="flex-1 py-2 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs">Download Rights Certificate (.txt)</button>
+        <button id="ok-rights-btn" class="glass-btn px-4 py-2 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**************************************************************************
+     * BEATFORGE FL — macOS 27 LIQUID GLASS STUDIO
+     * 100+ Synthesized Instruments • 100+ Demo Beats • Custom Beat Maker • Auto-Tune
+     **************************************************************************/
+    const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const SCALES = {
+      minor:[0,2,3,5,7,8,10], major:[0,2,4,5,7,9,11], harmonicMinor:[0,2,3,5,7,8,11],
+      dorian:[0,2,3,5,7,9,10], phrygian:[0,1,3,5,7,8,10], bhairavi:[0,1,4,5,7,8,11]
+    };
+    const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12);
+    const freqToMidi = f => 69 + 12 * Math.log2(f / 440);
+    const midiToName = m => NOTE_NAMES[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
+    const isMidiInScale = (m, k, s) => (SCALES[s] || SCALES.minor).includes((((m - NOTE_NAMES.indexOf(k)) % 12) + 12) % 12);
+    function nearestScaleMidi(mf, k, s) {
+      const r = NOTE_NAMES.indexOf(k), ints = SCALES[s] || SCALES.minor;
+      let best = Math.round(mf), bd = 999;
+      for (let m = Math.floor(mf) - 2; m <= Math.ceil(mf) + 2; m++) {
+        if (ints.includes((((m - r) % 12) + 12) % 12)) { const d = Math.abs(m - mf); if (d < bd) { bd = d; best = m; } }
+      }
+      return best;
+    }
+
+    // --- 1. 100+ SYNTHESIZED INSTRUMENTS ACROSS 12 EXACT FL CATEGORIES ---
+    const INST_SPEC = [
+      ['Kick','#fb923c','drums','kick',[
+        ['k_mxrci','Mxrci Punch Kick',{f1:160,f2:38,dec:0.34,drv:26}],['k_808','Heavy 808 Kick',{f1:175,f2:42,dec:0.28,drv:16}],
+        ['k_trap','Trap Sub Kick',{f1:190,f2:40,dec:0.25,drv:22}],['k_dhol','Punjabi Dhol Bass Kick',{f1:145,f2:56,dec:0.26,drv:12}],
+        ['k_jersey','Jersey Club Kick',{f1:220,f2:58,dec:0.17,drv:18}],['k_boom','Boom Bap Kick',{f1:135,f2:48,dec:0.22,drv:8}],
+        ['k_afro','Afro Kick',{f1:128,f2:50,dec:0.21,drv:5}],['k_drill','Drill Kick',{f1:195,f2:42,dec:0.22,drv:32}],
+        ['k_acoust','Acoustic Kick',{f1:120,f2:52,dec:0.2,drv:2}],['k_hard','Hardstyle Kick',{f1:240,f2:38,dec:0.38,drv:72}]
+      ]],
+      ['Clap','#f472b6','drums','clap',[
+        ['c_trap','Trap Layered Clap',{bp:1650,dec:0.16}],['c_studio','Studio Clap',{bp:1450,dec:0.15}],
+        ['c_snap','Finger Snap Clap',{bp:2400,dec:0.09}],['c_taali','Punjabi Taali Clap',{bp:1250,dec:0.15}],
+        ['c_808','Crispy 808 Clap',{bp:1850,dec:0.13}],['c_wide','Wide Reverb Clap',{bp:1500,dec:0.24}],
+        ['c_drill','Drill Clap',{bp:2050,dec:0.11}],['c_house','House Clap',{bp:1700,dec:0.17}]
+      ]],
+      ['Snare','#38bdf8','drums','snare',[
+        ['s_trap','Crisp Trap Snare',{tone:220,hp:1350,dec:0.16}],['s_drill','Drill Rim Snare',{tone:310,hp:2100,dec:0.09}],
+        ['s_hip','Heavy Hip-Hop Snare',{tone:195,hp:1100,dec:0.20}],['s_dholak','Punjabi Dholak Rim',{tone:420,hp:2200,dec:0.08}],
+        ['s_acoust','Acoustic Snare',{tone:210,hp:1200,dec:0.18}],['s_picc','Tight Piccolo Snare',{tone:340,hp:1900,dec:0.11}],
+        ['s_afro','Afro Rim Snare',{tone:470,hp:2350,dec:0.07}],['s_lofi','Lo-Fi Snare',{tone:175,hp:880,dec:0.21}]
+      ]],
+      ['Hat (Closed)','#34d399','drums','hihat',[
+        ['h_trap','Trap Closed Hat',{hp:8000,dec:0.055}],['h_mxrci','Mxrci Crisp Hat',{hp:8600,dec:0.048}],
+        ['h_drill','Drill Tight Hat',{hp:9400,dec:0.04}],['h_808','808 Classic Hat',{hp:7500,dec:0.06}],
+        ['h_shaker','Shaker Hat',{hp:5200,dec:0.085}],['h_jersey','Jersey Fast Hat',{hp:8900,dec:0.045}],
+        ['h_vinyl','Vintage Vinyl Hat',{hp:6200,dec:0.07}]
+      ]],
+      ['Open Hat','#2dd4bf','drums','hihat',[
+        ['oh_trap','Trap Sizzle Open Hat',{hp:7200,dec:0.28}],['oh_808','808 Open Hat',{hp:6800,dec:0.26}],
+        ['oh_crash','Bright Crash OH',{hp:5000,dec:0.58}],['oh_ride','Dark Ride OH',{type:'metal',f1:2600,f2:3900,dec:0.32}],
+        ['oh_rev','Reverse Open Hat',{type:'fx_riser',dir:1}],['oh_loose','Hip-Hop Loose OH',{hp:6400,dec:0.24}]
+      ]],
+      ['Perc & Tap','#fbbf24','drums','dhol',[
+        ['p_dag','Punjabi Dhol Dagga',{dagF:118,tilF:410,def:'DAG'}],['p_til','Punjabi Dhol Tilli',{dagF:122,tilF:445,def:'TIL'}],
+        ['p_tab','Tabla Na/Tin',{dagF:165,tilF:560,def:'TIL'}],['p_chim','Bhangra Chimta',{type:'metal',f1:1850,f2:2740,dec:0.14}],
+        ['p_conga','Afro Conga Tap',{type:'kick',f1:310,f2:175,dec:0.14,drv:4}],['p_rim','Rim Tap',{type:'snare',tone:520,hp:2600,dec:0.05}],
+        ['p_wood','Woodblock Tap',{type:'kick',f1:780,f2:620,dec:0.06,drv:0}],['p_cow','Cowbell',{type:'metal',f1:560,f2:845,dec:0.16}],
+        ['p_tri','Triangle',{type:'metal',f1:3600,f2:5200,dec:0.22}],['p_sqk','Jersey Bed Squeak',{type:'squeak'}],
+        ['p_shek','Afro Shaker',{type:'hihat',hp:5400,dec:0.09}],['p_guil','Guillotine Perc',{type:'snare',tone:450,hp:2500,dec:0.08}],
+        ['p_ftap','Finger Tap',{type:'kick',f1:520,f2:310,dec:0.05,drv:0}]
+      ]],
+      ['Bass & 808','#a78bfa','melody','bass808',[
+        ['b_mxrci','Mxrci Distorted 808',{dec:0.95,drv:42,lp:410,wave:'sine'}],['b_spinz','Spinz 808',{dec:0.85,drv:28,lp:420,wave:'sine'}],
+        ['b_drill','UK Drill Glide 808',{dec:0.82,drv:44,lp:480,wave:'sine',glide:true}],['b_sub','Sub Boom 808',{dec:1.0,drv:10,lp:260,wave:'sine'}],
+        ['b_log','Amapiano Log Drum',{type:'logdrum',dec:0.28,lp:680}],['b_reese','Reese Bass',{type:'reese',dec:0.9,lp:460}],
+        ['b_moog','Moog Bass',{type:'synth',wave:'sawtooth',lp:540,dec:0.55}],['b_funk','Slap Funk Bass',{type:'synth',wave:'sawtooth',lp:820,dec:0.28}],
+        ['b_pluck','Pluck Bass',{type:'pluck',q:1.8,mult:2.2,dec:0.35}]
+      ]],
+      ['Melody','#60a5fa','melody','violin',[
+        ['m_vsolo','Orchestral Violin Solo',{bp:1550,vib:6.0,atk:0.07}],['m_vens','Cinematic Violin Ensemble',{bp:1380,vib:5.0,atk:0.11}],
+        ['m_tumbi','Punjabi Tumbi',{type:'pluck',q:2.6,mult:3.5,dec:0.28}],['m_saran','Sarangi Bow',{bp:1250,vib:6.2,atk:0.07}],
+        ['m_algoz','Algoza Folk Flute',{type:'flute',detune:7,vib:6.0,dec:0.45}],['m_piano','Grand Piano',{type:'keys',harm:0.18,dec:0.55}],
+        ['m_bell','Dark Bell Lead',{type:'keys',harm:0.48,dec:0.42}],['m_flute','Flute Lead',{type:'flute',detune:0,vib:5.2,dec:0.48}],
+        ['m_egtr','Electric Guitar',{type:'pluck',q:2.2,mult:3.2,dec:0.38}],['m_trap','Trap Synth Lead',{type:'synth',wave:'sawtooth',lp:2200,dec:0.36}]
+      ]],
+      ['Pad','#818cf8','melody','reese',[
+        ['pd_analog','Lush Analog Pad',{dec:0.95,lp:1250}],['pd_dark','Dark Trap Atmos Pad',{dec:1.05,lp:850}],
+        ['pd_glass','Glass Ambient Pad',{type:'keys',harm:0.32,dec:0.9}],['pd_choir','Choir Ethereal Pad',{type:'vox',f1:720,q:2.4,dec:0.85}],
+        ['pd_str','Warm String Pad',{type:'violin',bp:1100,vib:4.2,atk:0.16}],['pd_lofi','Lo-Fi Tape Pad',{dec:0.9,lp:950}],
+        ['pd_harm','Punjabi Harmonium Drone',{type:'synth',wave:'sawtooth',lp:1300,dec:0.85}]
+      ]],
+      ['Pluck','#22d3ee','melody','pluck',[
+        ['pl_mallet','Glass Mallet Pluck',{type:'keys',harm:0.44,dec:0.32}],['pl_harp','Harp Pluck',{q:1.6,mult:3.0,dec:0.45}],
+        ['pl_sitar','Sitar Pluck',{q:5.4,mult:4.8,dec:0.46}],['pl_marim','Afro Marimba Pluck',{type:'keys',harm:0.25,dec:0.26}],
+        ['pl_agtr','Acoustic Guitar Pluck',{q:1.8,mult:2.7,dec:0.38}],['pl_pizz','Pizzicato Violin Pluck',{q:1.8,mult:2.4,dec:0.18}],
+        ['pl_kalim','Kalimba Pluck',{type:'keys',harm:0.42,dec:0.34}],['pl_cyber','Cyber Synth Pluck',{type:'synth',wave:'sawtooth',lp:2400,dec:0.22}]
+      ]],
+      ['Hook','#c084fc','melody','synth',[
+        ['hk_anth','Anthem Lead Hook',{wave:'sawtooth',lp:2800,dec:0.42}],['hk_vox','Chopped Vocal Hook',{type:'vox',f1:1080,q:3.8,dec:0.26}],
+        ['hk_brass','Brass Hit Hook',{wave:'sawtooth',lp:2200,dec:0.35}],['hk_arp','Arpeggio Hook',{type:'keys',harm:0.5,dec:0.25}],
+        ['hk_mxrci','Mxrci Piano Hook',{type:'keys',harm:0.22,dec:0.52}],['hk_vstat','Violin Staccato Hook',{type:'violin',bp:1600,vib:5.8,atk:0.03}],
+        ['hk_afro','Afro Guitar Hook',{type:'pluck',q:2.5,mult:2.9,dec:0.24}],['hk_bell','Bell Choir Hook',{type:'keys',harm:0.62,dec:0.55}]
+      ]],
+      ['Vocals & Vox','#fb7185','melody','vox',[
+        ['vx_jers','Jersey Vox Chop',{f1:980,q:3.8,dec:0.22}],['vx_hey','Punjabi Hey! Shout',{f1:1220,q:4.0,dec:0.18}],
+        ['vx_adlib','Trap Ad-lib Chop',{f1:1050,q:4.2,dec:0.16}],['vx_choir','Ethereal Choir Vox',{f1:700,q:2.5,dec:0.65}],
+        ['vx_form','Formant Synth Vox',{f1:1320,q:4.4,dec:0.25}],['vx_mic','Auto-Tuned Mic Track',{f1:900,q:3.0,dec:0.3}]
+      ]]
+    ];
+
+    const SOUND_CATALOG = [], VARIETY_MAP = {}, INST_CATS = [];
+    INST_SPEC.forEach(([cat, color, role, defType, items]) => {
+      INST_CATS.push({ cat, color, items: items.map(x => x[0]) });
+      items.forEach(([id, name, p]) => {
+        const type = p.type || defType;
+        const melodic = p.melodic !== undefined ? p.melodic : (role === 'melody');
+        const baseOct = p.oct || (type === 'bass808' || type === 'reese' ? 2 : (type === 'logdrum' ? 3 : 4));
+        const obj = { id, name, cat, color, role, type, melodic, baseOct, p };
+        SOUND_CATALOG.push(obj); VARIETY_MAP[id] = obj;
+      });
+    });
+
+    // --- 2. GLOBAL STATE ---
+    let uidCounter = 1;
+    const createEmptyPat = () => ({ steps:Array(32).fill(0), vel:Array(32).fill(0.88), pitch:Array(32).fill(0), rolls:Array(32).fill(1), dholMode:Array(32).fill('DAG'), notes:[] });
+    function createCh(varId, mixerTrack=1) {
+      const v = VARIETY_MAP[varId] || SOUND_CATALOG[0];
+      return {
+        uid:'ch_'+(uidCounter++), varietyId:v.id, name:v.name, color:v.color, role:v.role,
+        mixerTrack, vol: v.type === 'bass808' ? 0.92 : 0.82, pan:0, muted:false, solo:false,
+        tune:0, decay:1.0, drive:0, cutoff:1.0, revSend:(v.role==='melody'?0.18:0.04),
+        expanded:false, patterns:Array.from({length:8}, createEmptyPat)
+      };
+    }
+
+    const DEFAULT_12 = ['k_mxrci','c_trap','s_trap','p_dag','h_trap','oh_trap','b_mxrci','m_vsolo','pd_glass','pl_mallet','hk_anth','vx_jers'];
+
+    const state = {
+      bpm:98, swing:16, key:'D', scale:'minor', playMode:'PAT', activePat:0, stepCount:16,
+      isPlaying:false, isRecording:false, metronome:false, loopOn:true,
+      selectedChUid:null, graphOpen:false, graphMode:'vel',
+      channels:[],
+      deckATitle:'Mxrci Signature Bounce',
+      deckB:{ title:'None (Load Demo/Custom)', channels:[], muted:false, stem:'all' },
+      xfade:50,
+      playlist:Array.from({length:4}, (_,i)=>Array(16).fill(i===0?0:-1)), // 0:PatA, 1:DeckB, 2:Vocals, 3:ExtraPat
+      master:{ vol:0.9, drive808:48, subBoost:4.5, heavyPunch:true, eqLo:2, eqMid:0, eqHi:2, rev:0.28, del:0.12 },
+      mpcLiveRec:false,
+      prTargetUid:null, prChord:'single', prSlide:false,
+      vocalFX:{ comp:true, eq:true, reverb:true, delay:false },
+      autoTune:{ on:true, speed:10, strength:100, shift:0 },
+      latencyMs:40, takes:[],
+      browserTab:'inst', browserGenre:'All', openCats:{ Kick:true, 'Bass & 808':true, Melody:true },
+      customBeats: []
+    };
+
+    // --- 3. WEB AUDIO ENGINE ---
+    let audioCtx=null, masterIn=null, subShelf=null, eqLo=null, eqMid=null, eqHi=null, masterComp=null, masterClip=null, masterGain=null, masterAnalyser=null, reverbNode=null, reverbGain=null, delayNode=null, delayGain=null, reverbIR=null;
+    let channelMeters = {};
+
+    function makeDistCurve(amt) {
+      const n=1024, c=new Float32Array(n);
+      for(let i=0;i<n;i++){const x=(i*2)/n-1; c[i]=amt<=0?x:((3+amt)*x*20*(Math.PI/180))/(Math.PI+amt*Math.abs(x));}
+      return c;
+    }
+    function createIR(ctx, dur=1.5, dec=2.4) {
+      const len=Math.floor(ctx.sampleRate*dur), b=ctx.createBuffer(2,len,ctx.sampleRate);
+      for(let c=0;c<2;c++){const d=b.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,dec);}
+      return b;
+    }
+    function buildMasterChain(ctx, dest) {
+      const inp=ctx.createGain();
+      const sub=ctx.createBiquadFilter(); sub.type='lowshelf'; sub.frequency.value=85; sub.gain.value=state.master.subBoost;
+      const eL=ctx.createBiquadFilter(); eL.type='lowshelf'; eL.frequency.value=160; eL.gain.value=state.master.eqLo;
+      const eM=ctx.createBiquadFilter(); eM.type='peaking'; eM.frequency.value=1100; eM.gain.value=state.master.eqMid;
+      const eH=ctx.createBiquadFilter(); eH.type='highshelf'; eH.frequency.value=4800; eH.gain.value=state.master.eqHi;
+      const comp=ctx.createDynamicsCompressor(); comp.threshold.value=state.master.heavyPunch?-14:-4; comp.ratio.value=state.master.heavyPunch?5:1.5;
+      const clip=ctx.createWaveShaper(); clip.curve=makeDistCurve(state.master.heavyPunch?12:0);
+      const out=ctx.createGain(); out.gain.value=state.master.vol;
+      inp.connect(sub); sub.connect(eL); eL.connect(eM); eM.connect(eH); eH.connect(comp); comp.connect(clip); clip.connect(out); out.connect(dest);
+      return { inp, sub, eL, eM, eH, comp, clip, out };
+    }
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterAnalyser = audioCtx.createAnalyser(); masterAnalyser.fftSize = 256; masterAnalyser.connect(audioCtx.destination);
+        const m = buildMasterChain(audioCtx, masterAnalyser);
+        masterIn=m.inp; subShelf=m.sub; eqLo=m.eL; eqMid=m.eM; eqHi=m.eH; masterComp=m.comp; masterClip=m.clip; masterGain=m.out;
+        reverbIR = createIR(audioCtx, 1.5, 2.4);
+        reverbNode = audioCtx.createConvolver(); reverbNode.buffer = reverbIR;
+        reverbGain = audioCtx.createGain(); reverbGain.gain.value = state.master.rev;
+        reverbNode.connect(reverbGain); reverbGain.connect(masterIn);
+        delayNode = audioCtx.createDelay(); delayNode.delayTime.value = 0.25;
+        const dfb = audioCtx.createGain(); dfb.gain.value = 0.28;
+        delayGain = audioCtx.createGain(); delayGain.gain.value = state.master.del;
+        delayNode.connect(dfb); dfb.connect(delayNode); delayNode.connect(delayGain); delayGain.connect(masterIn);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function updateMasterBus() {
+      if (!audioCtx) return;
+      subShelf.gain.value = state.master.subBoost;
+      eqLo.gain.value = state.master.eqLo; eqMid.gain.value = state.master.eqMid; eqHi.gain.value = state.master.eqHi;
+      masterGain.gain.value = state.master.vol;
+      masterComp.threshold.value = state.master.heavyPunch ? -14 : -4;
+      masterClip.curve = makeDistCurve(state.master.heavyPunch ? 12 : 0);
+      reverbGain.gain.value = state.master.rev; delayGain.gain.value = state.master.del;
+    }
+
+    function triggerSynth(ctx, dest, revDest, ch, deckGain, time, midi, opts={}) {
+      const v = VARIETY_MAP[ch.varietyId] || SOUND_CATALOG[0], p = v.p || {};
+      const vel = (opts.vel ?? 0.88) * ch.vol * deckGain;
+      if (vel <= 0.001) return;
+      if (ctx === audioCtx) channelMeters[ch.uid] = Math.min(1, (channelMeters[ch.uid] || 0) + vel * 0.95);
+
+      const out = ctx.createGain(); out.gain.value = vel;
+      if (ctx.createStereoPanner && ch.pan !== 0) { const pn = ctx.createStereoPanner(); pn.pan.value = ch.pan; out.connect(pn); pn.connect(dest); }
+      else out.connect(dest);
+      if (revDest && ch.revSend > 0.02) { const rs = ctx.createGain(); rs.gain.value = ch.revSend; out.connect(rs); rs.connect(revDest); }
+
+      const totalTune = (ch.tune || 0) + (opts.pitchOff || 0);
+      const tuneMult = Math.pow(2, totalTune / 12), decMult = ch.decay || 1, cutMult = ch.cutoff || 1;
+      const stepDur = opts.stepDur || (60 / state.bpm) / 4, noteDur = (opts.len || 1) * stepDur;
+      const baseFreq = midiToFreq((midi || ((v.baseOct || 4) + 1) * 12 + NOTE_NAMES.indexOf(state.key)) + totalTune);
+
+      if (v.type === 'kick') {
+        const o=ctx.createOscillator(), g=ctx.createGain(), dec=(p.dec||0.28)*decMult;
+        o.type='sine'; o.frequency.setValueAtTime((p.f1||165)*tuneMult,time); o.frequency.exponentialRampToValueAtTime(Math.max(24,(p.f2||44)*tuneMult),time+0.065);
+        g.gain.setValueAtTime(1.25,time); g.gain.exponentialRampToValueAtTime(0.001,time+dec);
+        const drv=(p.drv||0)+(ch.drive||0);
+        if (drv>2) { const ws=ctx.createWaveShaper(); ws.curve=makeDistCurve(drv); o.connect(ws); ws.connect(g); } else o.connect(g);
+        g.connect(out); o.start(time); o.stop(time+dec+0.02);
+      } else if (v.type === 'bass808') {
+        const dec=Math.max(0.35,(p.dec||0.8)*decMult), o=ctx.createOscillator(), g=ctx.createGain();
+        o.type=p.wave||'sine';
+        if (opts.slide || p.glide) { o.frequency.setValueAtTime(baseFreq*0.55,time); o.frequency.exponentialRampToValueAtTime(baseFreq*1.45,time+0.13); o.frequency.exponentialRampToValueAtTime(baseFreq,time+0.24); }
+        else { o.frequency.setValueAtTime(baseFreq*2,time); o.frequency.exponentialRampToValueAtTime(baseFreq,time+0.04); }
+        const ws=ctx.createWaveShaper(); ws.curve=makeDistCurve((p.drv||25)+state.master.drive808*0.8+(ch.drive||0));
+        const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(4000,(p.lp||420)*cutMult);
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(1.15,time+0.01); g.gain.exponentialRampToValueAtTime(0.001,time+dec);
+        o.connect(ws); ws.connect(lp); lp.connect(g); g.connect(out); o.start(time); o.stop(time+dec+0.02);
+      } else if (v.type === 'snare') {
+        const dec=(p.dec||0.16)*decMult, buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dec),ctx.sampleRate), d=buf.getChannelData(0);
+        for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+        const n=ctx.createBufferSource(); n.buffer=buf;
+        const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=(p.hp||1300)*cutMult;
+        const ng=ctx.createGain(); ng.gain.setValueAtTime(0.82,time); ng.gain.exponentialRampToValueAtTime(0.001,time+dec);
+        n.connect(f); f.connect(ng); ng.connect(out); n.start(time);
+        const o=ctx.createOscillator(), og=ctx.createGain(); o.type='triangle';
+        o.frequency.setValueAtTime((p.tone||220)*tuneMult,time); o.frequency.exponentialRampToValueAtTime((p.tone||220)*0.45*tuneMult,time+0.05);
+        og.gain.setValueAtTime(0.6,time); og.gain.exponentialRampToValueAtTime(0.001,time+Math.min(0.1,dec));
+        o.connect(og); og.connect(out); o.start(time); o.stop(time+0.11);
+      } else if (v.type === 'clap') {
+        const dec=(p.dec||0.17)*decMult, buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dec),ctx.sampleRate), d=buf.getChannelData(0);
+        for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+        [0,0.011,0.022].forEach((off,idx)=>{
+          const n=ctx.createBufferSource(); n.buffer=buf;
+          const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=(p.bp||1600)*cutMult;
+          const g=ctx.createGain(); g.gain.setValueAtTime(idx===2?0.8:0.45,time+off); g.gain.exponentialRampToValueAtTime(0.001,time+off+(idx===2?dec:0.03));
+          n.connect(bp); bp.connect(g); g.connect(out); n.start(time+off);
+        });
+      } else if (v.type === 'hihat') {
+        const rolls=opts.roll||1, sub=stepDur/rolls;
+        for(let r=0;r<rolls;r++){
+          const t=time+r*sub, dur=(rolls>1?0.034:(p.dec||0.055))*decMult;
+          const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate), d=buf.getChannelData(0);
+          for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+          const n=ctx.createBufferSource(); n.buffer=buf;
+          const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=(p.hp||7800)*cutMult;
+          const g=ctx.createGain(); g.gain.setValueAtTime(0.45,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+          n.connect(hp); hp.connect(g); g.connect(out); n.start(t);
+        }
+      } else if (v.type === 'dhol') {
+        const mode = opts.dholMode || p.def || 'DAG';
+        const dag=(t,amp)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime((p.dagF||122)*tuneMult,t);o.frequency.exponentialRampToValueAtTime((p.dagF||122)*0.52*tuneMult,t+0.12);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25*decMult);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.27*decMult);};
+        const til=(t,amp)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime((p.tilF||430)*tuneMult,t);o.frequency.exponentialRampToValueAtTime((p.tilF||430)*0.58*tuneMult,t+0.05);g.gain.setValueAtTime(amp*0.75,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.09*decMult);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.11*decMult);};
+        if(mode==='DAG') dag(time,1.05); else if(mode==='TIL') til(time,0.92); else {til(time,0.78); dag(time+0.032,1.05);}
+      } else if (v.type === 'metal') {
+        const dec=(p.dec||0.16)*decMult;
+        [p.f1||560,p.f2||845].forEach(fr=>{
+          const o=ctx.createOscillator(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
+          o.type='square'; o.frequency.value=fr*tuneMult; bp.type='bandpass'; bp.frequency.value=fr*cutMult; bp.Q.value=3;
+          g.gain.setValueAtTime(0.32,time); g.gain.exponentialRampToValueAtTime(0.001,time+dec);
+          o.connect(bp); bp.connect(g); g.connect(out); o.start(time); o.stop(time+dec+0.02);
+        });
+      } else if (v.type === 'logdrum') {
+        const dec=(p.dec||0.28)*decMult, o=ctx.createOscillator(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
+        o.type='triangle'; o.frequency.setValueAtTime(baseFreq*2.3,time); o.frequency.exponentialRampToValueAtTime(baseFreq,time+0.028);
+        lp.type='lowpass'; lp.frequency.value=(p.lp||680)*cutMult;
+        g.gain.setValueAtTime(1.15,time); g.gain.exponentialRampToValueAtTime(0.001,time+dec);
+        o.connect(lp); lp.connect(g); g.connect(out); o.start(time); o.stop(time+dec+0.02);
+      } else if (v.type === 'pluck') {
+        const dec=Math.max(0.2,(p.dec||0.3)*decMult), o1=ctx.createOscillator(), o2=ctx.createOscillator(), bp=ctx.createBiquadFilter(), g=ctx.createGain();
+        o1.type='sawtooth'; o2.type='triangle'; o1.frequency.value=baseFreq; o2.frequency.value=baseFreq*2.004;
+        bp.type='bandpass'; bp.Q.value=p.q||2.6; bp.frequency.setValueAtTime(baseFreq*(p.mult||3.5)*cutMult,time); bp.frequency.exponentialRampToValueAtTime(baseFreq*1.3*cutMult,time+dec*0.7);
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.68,time+0.006); g.gain.exponentialRampToValueAtTime(0.001,time+dec);
+        o1.connect(bp); o2.connect(bp); bp.connect(g); g.connect(out); o1.start(time); o2.start(time); o1.stop(time+dec+0.02); o2.stop(time+dec+0.02);
+      } else if (v.type === 'violin') {
+        const dur=Math.max(0.28,noteDur*1.15*decMult), lfo=ctx.createOscillator(), lg=ctx.createGain(), bp=ctx.createBiquadFilter(), g=ctx.createGain();
+        lfo.frequency.value=p.vib||5.4; lg.gain.value=baseFreq*0.012; lfo.connect(lg);
+        bp.type='bandpass'; bp.frequency.value=(p.bp||1450)*cutMult; bp.Q.value=0.85;
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.45,time+(p.atk||0.06)); g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+        [-5,5].forEach(dt=>{
+          const o=ctx.createOscillator(); o.type='sawtooth'; o.detune.value=dt;
+          if(opts.slide||p.glide){o.frequency.setValueAtTime(baseFreq*0.89,time); o.frequency.exponentialRampToValueAtTime(baseFreq,time+0.12);} else o.frequency.setValueAtTime(baseFreq,time);
+          lg.connect(o.frequency); o.connect(bp); o.start(time); o.stop(time+dur+0.04);
+        });
+        lfo.start(time); lfo.stop(time+dur+0.04); bp.connect(g); g.connect(out);
+      } else if (v.type === 'flute') {
+        const dur=Math.max(0.25,(p.dec||0.45)*decMult), lfo=ctx.createOscillator(), lg=ctx.createGain(), g=ctx.createGain();
+        lfo.frequency.value=p.vib||5.2; lg.gain.value=baseFreq*0.009; lfo.connect(lg);
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.45,time+0.04); g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+        (p.detune?[-p.detune,p.detune]:[0]).forEach(dt=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=baseFreq;o.detune.value=dt;lg.connect(o.frequency);o.connect(g);o.start(time);o.stop(time+dur+0.02);});
+        lfo.start(time); lfo.stop(time+dur+0.02); g.connect(out);
+      } else if (v.type === 'keys') {
+        const dur=Math.max(0.3,(p.dec||0.5)*decMult), o1=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain(), g2=ctx.createGain();
+        o1.type='sine'; o2.type='triangle'; o1.frequency.value=baseFreq; o2.frequency.value=baseFreq*2;
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.5,time+0.01); g.gain.exponentialRampToValueAtTime(0.001,time+dur); g2.gain.value=p.harm||0.16;
+        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(out); o1.start(time); o2.start(time); o1.stop(time+dur+0.02); o2.stop(time+dur+0.02);
+      } else if (v.type === 'reese' || v.type === 'synth') {
+        const dur=Math.max(0.24,(p.dec||0.4)*decMult), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+        lp.type='lowpass'; lp.frequency.value=(p.lp||1600)*cutMult; lp.Q.value=p.q||1.2;
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.45,time+0.015); g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+        (v.type==='reese'?[-11,11]:[0]).forEach(dt=>{const o=ctx.createOscillator();o.type=p.wave||'sawtooth';o.frequency.value=baseFreq;o.detune.value=dt;o.connect(lp);o.start(time);o.stop(time+dur+0.02);});
+        lp.connect(g); g.connect(out);
+      } else if (v.type === 'squeak') {
+        const o=ctx.createOscillator(), g=ctx.createGain(), bp=ctx.createBiquadFilter();
+        o.type='sawtooth'; o.frequency.setValueAtTime(1150*tuneMult,time); o.frequency.exponentialRampToValueAtTime(2250*tuneMult,time+0.07); o.frequency.exponentialRampToValueAtTime(980*tuneMult,time+0.16);
+        bp.type='bandpass'; bp.frequency.value=1800*cutMult; bp.Q.value=4;
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.5,time+0.02); g.gain.exponentialRampToValueAtTime(0.001,time+0.17*decMult);
+        o.connect(bp); bp.connect(g); g.connect(out); o.start(time); o.stop(time+0.19*decMult);
+      } else if (v.type === 'vox') {
+        const dur=Math.max(0.16,(p.dec||0.22)*decMult), o=ctx.createOscillator(), bp=ctx.createBiquadFilter(), g=ctx.createGain();
+        o.type='sawtooth'; o.frequency.value=baseFreq; bp.type='bandpass'; bp.frequency.value=(p.f1||980)*cutMult; bp.Q.value=p.q||3.5;
+        g.gain.setValueAtTime(0.001,time); g.gain.linearRampToValueAtTime(0.55,time+0.01); g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+        o.connect(bp); bp.connect(g); g.connect(out); o.start(time); o.stop(time+dur+0.02);
+      } else if (v.type === 'fx_riser') {
+        const dur=0.55*decMult, buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate), d=buf.getChannelData(0);
+        for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+        const n=ctx.createBufferSource(); n.buffer=buf;
+        const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(300,time); bp.frequency.exponentialRampToValueAtTime(5800,time+dur);
+        const g=ctx.createGain(); g.gain.setValueAtTime(0.01,time); g.gain.linearRampToValueAtTime(0.45,time+dur*0.85); g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+        n.connect(bp); bp.connect(g); g.connect(out); n.start(time);
+      }
+    }
+
+    function playMetro(ctx, dest, time, acc) {
+      const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=acc?1250:880;
+      g.gain.setValueAtTime(0.28,time); g.gain.exponentialRampToValueAtTime(0.001,time+0.05);
+      o.connect(g); g.connect(dest); o.start(time); o.stop(time+0.06);
+    }
+
+    // --- 4. LOOKAHEAD SCHEDULER (DECK A + LAYERED DECK B) ---
+    let schedTimer=null, nextNoteTime=0, curStep=0, curBar=0, activeVocalSrcs=[];
+    const getStepDur = () => (60 / state.bpm) / 4;
+
+    function isChAudible(list, ch, stem='all') {
+      if (stem === 'drums' && ch.role !== 'drums') return false;
+      if (stem === 'melody' && ch.role !== 'melody') return false;
+      const anyS = list.some(c => c.solo);
+      return anyS ? (ch.solo && !ch.muted) : !ch.muted;
+    }
+
+    function scheduleTick(barIdx, stepIdx, time) {
+      if (state.metronome && stepIdx % 4 === 0) playMetro(audioCtx, masterIn, time, stepIdx === 0);
+      if (stepIdx === 0 && (state.playMode === 'PAT' || barIdx === 0) && !state.isRecording && state.takes.length > 0) triggerVocalTakes(time);
+
+      const stepDur = getStepDur();
+      const x = state.xfade / 100;
+      const gainA = state.deckB.channels.length && !state.deckB.muted ? Math.cos(x * 0.5 * Math.PI) * 1.15 : 1.0;
+      const gainB = state.deckB.channels.length && !state.deckB.muted ? Math.sin(x * 0.5 * Math.PI) * 1.15 : 0.0;
+
+      // Deck A (Main FL Channel Rack)
+      const patA = state.playMode === 'SONG' ? state.playlist[0][barIdx % 16] : state.activePat;
+      if (patA >= 0 && gainA > 0.01) {
+        const effStep = stepIdx % state.stepCount;
+        state.channels.forEach(ch => {
+          if (!isChAudible(state.channels, ch)) return;
+          const p = ch.patterns[patA], v = VARIETY_MAP[ch.varietyId];
+          if (!p || !v) return;
+          if (v.melodic) {
+            const ns = p.notes.filter(n => n.step === effStep);
+            if (ns.length) ns.forEach(n => triggerSynth(audioCtx, masterIn, reverbNode, ch, gainA, time, n.midi, { vel:p.vel[effStep], pitchOff:p.pitch[effStep], len:n.len, slide:n.slide, stepDur }));
+            else if (p.steps[effStep]) triggerSynth(audioCtx, masterIn, reverbNode, ch, gainA, time, null, { vel:p.vel[effStep], pitchOff:p.pitch[effStep], len:1, stepDur });
+          } else if (p.steps[effStep]) {
+            triggerSynth(audioCtx, masterIn, reverbNode, ch, gainA, time, null, { vel:p.vel[effStep], pitchOff:p.pitch[effStep], roll:p.rolls[effStep], dholMode:p.dholMode[effStep], stepDur });
+          }
+        });
+      }
+
+      // Deck B (Layered Beat)
+      const playB = state.playMode === 'SONG' ? state.playlist[1][barIdx % 16] >= 0 : true;
+      if (playB && gainB > 0.01) {
+        const effB = stepIdx % 16;
+        state.deckB.channels.forEach(ch => {
+          if (!isChAudible(state.deckB.channels, ch, state.deckB.stem)) return;
+          const p = ch.patterns[0], v = VARIETY_MAP[ch.varietyId];
+          if (!p || !v) return;
+          if (v.melodic) {
+            const ns = p.notes.filter(n => n.step === effB);
+            if (ns.length) ns.forEach(n => triggerSynth(audioCtx, masterIn, reverbNode, ch, gainB, time, n.midi, { vel:p.vel[effB], len:n.len, slide:n.slide, stepDur }));
+            else if (p.steps[effB]) triggerSynth(audioCtx, masterIn, reverbNode, ch, gainB, time, null, { vel:p.vel[effB], len:1, stepDur });
+          } else if (p.steps[effB]) {
+            triggerSynth(audioCtx, masterIn, reverbNode, ch, gainB, time, null, { vel:p.vel[effB], roll:p.rolls[effB], dholMode:p.dholMode[effB], stepDur });
+          }
+        });
+      }
+
+      const delay = Math.max(0, (time - audioCtx.currentTime) * 1000);
+      setTimeout(() => {
+        if (!state.isPlaying) return;
+        document.getElementById('lcd-display').textContent = `${String((barIdx%16)+1).padStart(2,'0')}:${Math.floor((stepIdx%16)/4)+1}:${String((stepIdx%state.stepCount)+1).padStart(2,'0')}`;
+        document.querySelectorAll('.step-now').forEach(el => el.classList.remove('step-now'));
+        document.querySelectorAll(`[data-step="${stepIdx%state.stepCount}"]`).forEach(el => el.classList.add('step-now'));
+      }, delay);
+    }
+
+    function schedulerLoop() {
+      while (nextNoteTime < audioCtx.currentTime + 0.1) {
+        const dur = getStepDur(), sw = (curStep % 2 === 1) ? dur * (state.swing / 100) * 0.65 : 0;
+        scheduleTick(curBar, curStep, nextNoteTime + sw);
+        nextNoteTime += dur;
+        curStep++;
+        if (curStep >= state.stepCount) { curStep = 0; curBar = (curBar + 1) % 16; }
+      }
+    }
+    function startPlay() {
+      ensureAudio(); if (state.isPlaying) return;
+      state.isPlaying = true; curStep = 0; curBar = 0; nextNoteTime = audioCtx.currentTime + 0.05;
+      schedTimer = setInterval(schedulerLoop, 25);
+      document.getElementById('play-text').textContent = 'Pause';
+    }
+    function stopPlay() {
+      state.isPlaying = false; if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
+      stopVocalTakes();
+      document.querySelectorAll('.step-now').forEach(el => el.classList.remove('step-now'));
+      document.getElementById('play-text').textContent = 'Play';
+      document.getElementById('lcd-display').textContent = '01:1:01';
+    }
+
+    // --- 5. 100+ DEMO BEATS ACROSS 11 GENRES ---
+    const DEMO_SPEC = [
+      ['Mxrci / Punjabi Hip-Hop','mxrci',94,'D','minor',18,['Mxrci Signature Bounce','Sidhu Heavy 808','Shubh Dark Minimal','Karan Aujla West','AP Dhillon Synth','Diljit Club 808','Punjabi G-Funk','Desi Mafia Sub','Brampton Midnight','Chandigarh Cruise','Jatt Drill 808','Punjabi Sad Violin']],
+      ['Punjabi Bhangra & Folk','bhangra',98,'D','bhairavi',22,['Classic Bhangra Chaal','Royal Dhol & Tumbi','Luddi Folk Bounce','Jhummar Groove','Giddha Boliyan','Algoza Folk Dance','Sarangi Groove','UK 90s Bhangra','Desi Bhangra 808','Harvest Folk Tap','Chimta Anthem','Wedding Dholki']],
+      ['Heavy 808 Trap','trap',140,'C','minor',8,['Atlanta Heavy 808','Metro Dark Synth','Travis Psychedelic','Future Toxic Sub','Rage Distorted 808','Detroit Piano Trap','Pluggnb Dreamy','Hoodtrap Hats','Sub Monster 808','Midnight 808']],
+      ['Violin Trap & Drill','violin',138,'D','harmonicMinor',10,['Sad Violin Trap','Dark Violin UK Drill','Cinema Strings 808','Violin Jersey Hybrid','Baroque Violin','Gothic Violin Drill','Desi Violin & Dhol','Spiccato Violin','Symphony Sub','Emotional Violin']],
+      ['Jersey Club','jersey',140,'D','minor',10,['Classic Jersey 5-Kick','Violin Jersey Club','Melodic R&B Jersey','Bed Squeak Anthem','Punjabi Jersey','Dark Drill Jersey','Afro-Jersey','Vox Chop Club','Hyperpop Jersey','Club Bounce']],
+      ['Afrobeats & Amapiano','afro',108,'C','minor',18,['Lagos Afrobeats','Burna Afro-Fusion','Wizkid Smooth Rim','Deep Amapiano Log','Private School Piano','Street Amapiano','Punjabi x Afrobeats','Afro-Swing UK','Ghana Highlife','Soulful Log Drum']],
+      ['Modern Hip-Hop','mxrci',96,'F','minor',14,['West Coast Bounce','Modern Radio Hook','Melodic Rap 808','Luxury Hip-Hop','Piano Anthem','Dark Street Bounce','Club Rap 808','Late Night Drive']],
+      ['Boom Bap','boombap',90,'D','minor',24,['90s NYC Boom Bap','J Dilla Swung Soul','Jazz Hop Rhodes','Gritty Wu Strings','Tabla Boom Bap','Golden Era','Dusty Vinyl','Raw Cypher']],
+      ['R&B / Soul','rnb',112,'F','minor',14,['TrapSoul Late Night','Modern R&B 808','Punjabi R&B','Neo-Soul Pocket','Dark Alt-R&B','Gospel Chords','Acoustic R&B','Bedroom Soul']],
+      ['Reggaeton','reggaeton',96,'C','minor',10,['Classic Dembow','Dark Perreo 808','Latin Trap','Desi Reggaeton','Tropical Riddim','Club Perreo','Sunset Dembow','Kingston Dancehall']],
+      ['EDM / House','edm',126,'A','minor',12,['Tech House 4x4','Deep House Rhodes','Afro House','UK Garage 2-Step','Slap House','Desi Club House','Acid 303','Festival Anthem']]
+    ];
+
+    const DEMO_BEATS = [];
+    let dbId = 0;
+    DEMO_SPEC.forEach(([genre, arch, bpm, key, scale, swing, titles]) => {
+      titles.forEach((title, i) => DEMO_BEATS.push({ id:'dm_'+(dbId++), title, genre, arch, bpm: bpm + (i%3)*2 - 2, key, scale, swing }));
+    });
+
+    function build12ChannelsForArch(arch, key, scale) {
+      const root = NOTE_NAMES.indexOf(key), sc = SCALES[scale] || SCALES.minor;
+      const n = (oct, deg) => (oct+1)*12 + root + sc[((deg%sc.length)+sc.length)%sc.length];
+      const chs = DEFAULT_12.map((vid, idx) => createCh(vid, idx + 1));
+
+      // Swap signature instruments per genre while keeping all 12 roles
+      if (arch==='bhangra') { chs[0]=createCh('k_dhol',1); chs[1]=createCh('c_taali',2); chs[3]=createCh('p_dag',4); chs[7]=createCh('m_tumbi',8); chs[9]=createCh('pl_sitar',10); chs[11]=createCh('vx_hey',12); }
+      if (arch==='jersey')  { chs[0]=createCh('k_jersey',1); chs[3]=createCh('p_sqk',4); chs[7]=createCh('m_vsolo',8); chs[11]=createCh('vx_jers',12); }
+      if (arch==='afro')    { chs[0]=createCh('k_afro',1); chs[2]=createCh('s_afro',3); chs[3]=createCh('p_conga',4); chs[6]=createCh('b_log',7); chs[9]=createCh('pl_marim',10); chs[10]=createCh('hk_afro',11); }
+      if (arch==='violin')  { chs[0]=createCh('k_drill',1); chs[2]=createCh('s_drill',3); chs[6]=createCh('b_drill',7); chs[7]=createCh('m_vsolo',8); chs[10]=createCh('hk_vstat',11); }
+
+      const setSt = (idx, arr) => arr.forEach((v, i) => { if (i < 16) chs[idx].patterns[0].steps[i] = v ? 1 : 0; });
+      const setNt = (idx, list) => list.forEach(([s, d, o, l=2, sl=false]) => { chs[idx].patterns[0].notes.push({step:s, midi:n(o,d), len:l, slide:sl}); chs[idx].patterns[0].steps[s] = 1; });
+
+      if (arch==='bhangra') {
+        setSt(0,[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]);
+        setSt(1,[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]);
+        setSt(3,[1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,1]);
+        ['DAG','TIL','TIL','FLM','DAG','TIL','TIL','TIL','DAG','TIL','TIL','FLM','DAG','TIL','FLM','TIL'].forEach((m,i)=>chs[3].patterns[0].dholMode[i]=m);
+        setSt(4,[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1]);
+        setNt(6,[[0,0,1,4],[8,0,1,4],[12,4,1,3]]);
+        setNt(7,[[0,0,4,1],[2,2,4,1],[3,3,4,1],[5,2,4,1],[8,0,4,1],[10,4,4,1],[11,3,4,1],[14,2,4,1]]);
+        setNt(8,[[0,0,3,8],[8,4,3,8]]);
+      } else if (arch==='jersey') {
+        setSt(0,[1,0,0,0, 1,0,0,0, 1,0,0,1, 0,0,1,0]);
+        setSt(1,[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]);
+        setSt(3,[0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0]);
+        setSt(4,[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1]);
+        setNt(6,[[0,0,1,4],[8,5,1,4],[11,3,1,3]]);
+        setNt(7,[[0,0,4,4],[4,2,4,4],[8,4,4,4,true],[12,3,4,4]]);
+        setNt(11,[[0,0,4,2],[4,2,4,2],[8,4,4,2],[11,3,4,2],[14,2,4,2]]);
+      } else if (arch==='afro') {
+        setSt(0,[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]);
+        setSt(2,[0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0]);
+        setSt(4,[1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1]);
+        setNt(6,[[0,0,2,2],[3,0,2,2],[6,3,2,2],[10,2,2,2],[14,0,2,2]]);
+        setNt(8,[[0,0,3,8],[8,3,3,8]]);
+        setNt(9,[[0,0,4,2],[6,2,4,2],[12,4,4,2]]);
+      } else if (arch==='violin') {
+        setSt(0,[1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0]);
+        setSt(2,[0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0]);
+        setSt(4,[1,1,1,0, 1,1,1,1, 1,1,1,0, 1,1,1,1]); chs[4].patterns[0].rolls[7]=3; chs[4].patterns[0].rolls[15]=3;
+        setSt(5,[0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0]);
+        setNt(6,[[0,0,1,6],[10,5,1,3,true],[14,4,1,2,true]]);
+        setNt(7,[[0,0,4,4],[4,2,4,3],[8,4,4,4,true],[12,3,4,4]]);
+        setNt(8,[[0,0,3,8],[8,5,3,8]]);
+      } else {
+        // Mxrci / Trap / Hip-Hop Default
+        setSt(0,[1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0]);
+        setSt(1,[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]);
+        setSt(2,[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1]);
+        setSt(3,[1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0]);
+        setSt(4,[1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,1]); chs[4].patterns[0].rolls[11]=3; chs[4].patterns[0].rolls[15]=3;
+        setSt(5,[0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0]);
+        setNt(6,[[0,0,1,4],[6,5,1,3],[10,3,1,3],[13,4,1,2,true]]);
+        setNt(7,[[0,0,4,2],[4,2,4,2],[8,4,4,4],[12,3,4,2]]);
+        setNt(8,[[0,0,3,8],[8,5,3,8]]);
+        setNt(9,[[2,0,4,1],[6,2,4,1],[10,4,4,1],[14,3,4,1]]);
+        setNt(10,[[0,0,4,3],[8,4,4,3]]);
+      }
+      return chs;
+    }
+
+    function loadDemoBeat(preset, target='A', autoPlay=true) {
+      if (target === 'A') {
+        state.bpm = preset.bpm; state.key = preset.key; state.scale = preset.scale; state.swing = preset.swing;
+        document.getElementById('bpm-input').value = state.bpm;
+        document.getElementById('master-key').value = state.key;
+        document.getElementById('master-scale').value = state.scale;
+        document.getElementById('swing-slider').value = state.swing;
+        document.getElementById('swing-val').textContent = state.swing + '%';
+        state.channels = build12ChannelsForArch(preset.arch, state.key, state.scale);
+        state.selectedChUid = state.channels[0].uid;
+        state.deckATitle = preset.title;
+        document.getElementById('deckA-title').textContent = preset.title;
+        toast(`Loaded Demo "${preset.title}"`, 'success');
+      } else {
+        state.deckB.channels = build12ChannelsForArch(preset.arch, state.key, state.scale);
+        state.deckB.title = preset.title; state.deckB.muted = false;
+        document.getElementById('deckB-title').textContent = preset.title;
+        toast(`Layered "${preset.title}" on Deck B (Playing Both!)`, 'success');
+      }
+      renderAll();
+      if (autoPlay && !state.isPlaying) startPlay();
+    }
+
+    function initCustomBeats() {
+      const saved = localStorage.getItem('bf_fl_custom_v1');
+      if (saved) { state.customBeats = JSON.parse(saved); return; }
+      // Pre-seed 3 editable starter custom beats
+      state.customBeats = [
+        { id:'cb_1', title:'My Mxrci 808 Starter', genre:'Punjabi Hip-Hop', bpm:96, key:'D', scale:'minor', channels:build12ChannelsForArch('mxrci','D','minor') },
+        { id:'cb_2', title:'My Bhangra Dhol Custom', genre:'Bhangra', bpm:100, key:'D', scale:'bhairavi', channels:build12ChannelsForArch('bhangra','D','bhairavi') },
+        { id:'cb_3', title:'My Violin Jersey Club', genre:'Jersey Club', bpm:140, key:'D', scale:'minor', channels:build12ChannelsForArch('jersey','D','minor') }
+      ];
+      localStorage.setItem('bf_fl_custom_v1', JSON.stringify(state.customBeats));
+    }
+    function saveCustomStore() { localStorage.setItem('bf_fl_custom_v1', JSON.stringify(state.customBeats)); }
+    function loadCustomBeat(cb, target='A', autoPlay=true) {
+      const cloned = JSON.parse(JSON.stringify(cb.channels)).map(c => ({ ...c, uid:'ch_'+(uidCounter++) }));
+      if (target === 'A') {
+        state.bpm = cb.bpm || 98; document.getElementById('bpm-input').value = state.bpm;
+        state.channels = cloned; state.selectedChUid = state.channels[0]?.uid;
+        state.deckATitle = cb.title; document.getElementById('deckA-title').textContent = cb.title;
+        toast(`Loaded Custom "${cb.title}"`, 'success');
+      } else {
+        state.deckB.channels = cloned; state.deckB.title = cb.title; state.deckB.muted = false;
+        document.getElementById('deckB-title').textContent = cb.title;
+        toast(`Layered Custom "${cb.title}" on Deck B`, 'success');
+      }
+      renderAll();
+      if (autoPlay && !state.isPlaying) startPlay();
+    }
+
+    // --- 6. FL STUDIO LEFT BROWSER SIDEBAR ---
+    function renderBrowser() {
+      document.querySelectorAll('.btab-btn').forEach(b => b.className = b.dataset.btab === state.browserTab ? 'btab-btn flex-1 py-1 rounded-full font-bold glass-pill-active' : 'btab-btn flex-1 py-1 rounded-full font-semibold text-sec');
+      const q = document.getElementById('browser-search').value.toLowerCase().trim();
+      const sub = document.getElementById('browser-subbar'), list = document.getElementById('browser-list');
+      sub.innerHTML = ''; list.innerHTML = '';
+
+      if (state.browserTab === 'inst') {
+        sub.innerHTML = `<span class="text-mut font-semibold">${SOUND_CATALOG.length} Synthesized Instruments</span><span class="text-sky-400">Click to Audition</span>`;
+        INST_CATS.forEach(({ cat, color, items }) => {
+          const matched = items.map(id => VARIETY_MAP[id]).filter(v => !q || v.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q));
+          if (!matched.length) return;
+          const isOpen = q.length > 0 || !!state.openCats[cat];
+          const grp = document.createElement('div'); grp.className = 'glass-well overflow-hidden';
+          const hdr = document.createElement('button');
+          hdr.className = 'w-full px-2.5 py-1.5 flex items-center justify-between text-xs font-bold hover:bg-white/5';
+          hdr.innerHTML = `<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:${color}"></span>${cat} <span class="text-[10px] text-mut font-normal">(${matched.length})</span></span><span class="text-[10px] text-mut">${isOpen?'▾':'▸'}</span>`;
+          hdr.onclick = () => { state.openCats[cat] = !state.openCats[cat]; renderBrowser(); };
+          grp.appendChild(hdr);
+          if (isOpen) {
+            const body = document.createElement('div'); body.className = 'px-1.5 pb-1.5 flex flex-col gap-1';
+            matched.forEach(v => {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-1 px-2 py-1 rounded-lg hover:bg-white/10 text-[11px]';
+              row.innerHTML = `<button class="aud flex-1 text-left truncate hover:text-sky-400">${v.name}</button><button class="add glass-btn px-2 py-0.5 text-[9px] font-bold text-sky-400">+ Rack</button>`;
+              row.querySelector('.aud').onclick = () => { ensureAudio(); triggerSynth(audioCtx, masterIn, reverbNode, createCh(v.id), 0.9, audioCtx.currentTime, null, {}); };
+              row.querySelector('.add').onclick = () => { state.channels.push(createCh(v.id, state.channels.length + 1)); renderAll(); toast(`Added ${v.name} to Rack`, 'success'); };
+              body.appendChild(row);
+            });
+            grp.appendChild(body);
+          }
+          list.appendChild(grp);
+        });
+      } else if (state.browserTab === 'demos') {
+        const genres = ['All', ...DEMO_SPEC.map(g => g[0])];
+        sub.innerHTML = `<select id="b-genre-sel" class="glass-input px-2 py-1 text-[10px] w-full font-semibold">${genres.map(g=>`<option ${g===state.browserGenre?'selected':''}>${g}</option>`).join('')}</select>`;
+        sub.querySelector('#b-genre-sel').onchange = e => { state.browserGenre = e.target.value; renderBrowser(); };
+        const filtered = DEMO_BEATS.filter(b => (state.browserGenre==='All'||b.genre===state.browserGenre) && (!q||b.title.toLowerCase().includes(q)||b.genre.toLowerCase().includes(q)));
+        filtered.forEach(b => {
+          const c = document.createElement('div'); c.className = 'glass-well p-2 flex flex-col gap-1.5 text-[11px]';
+          c.innerHTML = `
+            <div class="flex items-center justify-between gap-1"><span class="font-bold truncate">${b.title}</span><span class="tabular text-[10px] text-orange-400">${b.bpm}</span></div>
+            <div class="text-[9px] text-mut truncate">${b.genre} &bull; ${b.key} ${b.scale}</div>
+            <div class="flex gap-1 text-[9px]">
+              <button class="pl flex-1 glass-btn py-1 font-bold text-sky-400">Play</button>
+              <button class="lb flex-1 glass-btn py-1 font-bold text-violet-400">Layer B</button>
+              <button class="cp glass-btn px-2 py-1 font-semibold text-emerald-400">→ Custom</button>
+            </div>`;
+          c.querySelector('.pl').onclick = () => loadDemoBeat(b, 'A', true);
+          c.querySelector('.lb').onclick = () => loadDemoBeat(b, 'B', true);
+          c.querySelector('.cp').onclick = () => {
+            state.customBeats.unshift({ id:'cb_'+Date.now(), title:b.title+' (Remix)', genre:b.genre, bpm:b.bpm, key:b.key, scale:b.scale, channels:build12ChannelsForArch(b.arch,b.key,b.scale) });
+            saveCustomStore(); renderBrowser(); renderCustomShowcase(); toast(`Copied "${b.title}" to Custom Beats`, 'success');
+          };
+          list.appendChild(c);
+        });
+      } else {
+        sub.innerHTML = `<span class="text-emerald-400 font-bold">${state.customBeats.length} Custom Beats</span><button id="b-new-cb" class="glass-btn px-2 py-0.5 text-[10px] font-bold text-emerald-400">+ New</button>`;
+        sub.querySelector('#b-new-cb').onclick = () => switchView('custom');
+        const filtered = state.customBeats.filter(cb => !q || cb.title.toLowerCase().includes(q));
+        filtered.forEach(cb => {
+          const c = document.createElement('div'); c.className = 'glass-well p-2 flex flex-col gap-1.5 text-[11px]';
+          c.innerHTML = `
+            <div class="flex items-center justify-between gap-1"><span class="font-bold truncate">${cb.title}</span><span class="tabular text-[10px] text-emerald-400">${cb.bpm}</span></div>
+            <div class="flex gap-1 text-[9px]">
+              <button class="ld flex-1 glass-btn py-1 font-bold text-sky-400">Load</button>
+              <button class="lb flex-1 glass-btn py-1 font-bold text-violet-400">Layer B</button>
+              <button class="dp glass-btn px-1.5 py-1">Dup</button>
+              <button class="dl glass-btn px-1.5 py-1 text-rose-400">&times;</button>
+            </div>`;
+          c.querySelector('.ld').onclick = () => loadCustomBeat(cb, 'A', true);
+          c.querySelector('.lb').onclick = () => loadCustomBeat(cb, 'B', true);
+          c.querySelector('.dp').onclick = () => { state.customBeats.unshift({ ...JSON.parse(JSON.stringify(cb)), id:'cb_'+Date.now(), title:cb.title+' Copy' }); saveCustomStore(); renderBrowser(); renderCustomShowcase(); };
+          c.querySelector('.dl').onclick = () => { state.customBeats = state.customBeats.filter(x => x.id !== cb.id); saveCustomStore(); renderBrowser(); renderCustomShowcase(); };
+          list.appendChild(c);
+        });
+      }
+    }
+
+    // --- 7. FL STUDIO CHANNEL RACK RENDERER ---
+    function renderChannelRack() {
+      const wrap = document.getElementById('channel-rack-list'); wrap.innerHTML = '';
+      const pat = state.activePat;
+      state.channels.forEach(ch => {
+        const v = VARIETY_MAP[ch.varietyId] || SOUND_CATALOG[0], p = ch.patterns[pat];
+        const isSel = state.selectedChUid === ch.uid;
+        const rowWrap = document.createElement('div');
+        rowWrap.className = `glass-well p-1.5 flex flex-col min-w-[840px] transition ${isSel ? 'border-sky-400/50' : ''}`;
+
+        const row = document.createElement('div'); row.className = 'flex items-center gap-2';
+        // Left FL Channel Controls: Mute LED, Pan, Vol, Mixer Routing, Color Name Button, Selector LED
+        const left = document.createElement('div'); left.className = 'w-[310px] shrink-0 flex items-center gap-1.5 pr-2 border-r border-white/10';
+        left.innerHTML = `
+          <button class="mled w-3 h-3 rounded-full shrink-0 transition ${ch.muted ? 'bg-slate-600' : 'bg-emerald-400 shadow-[0_0_8px_#34d399]'}" data-hint="Mute / Unmute ${ch.name}"></button>
+          <input type="range" min="-1" max="1" step="0.05" value="${ch.pan}" class="pan w-9" data-hint="Pan ${ch.name} (Left/Right)" />
+          <input type="range" min="0" max="1.2" step="0.02" value="${ch.vol}" class="vol w-11 accent-fl" data-hint="Volume ${ch.name}" />
+          <span class="px-1.5 py-0.5 rounded bg-black/30 text-[9px] tabular font-bold text-sec shrink-0" data-hint="Mixer Track Routing">M${ch.mixerTrack}</span>
+          <button class="cname flex-1 h-7 px-2 rounded-lg text-[11px] font-bold text-slate-950 truncate text-left shadow-sm hover:brightness-110 transition" style="background:${ch.color}" data-hint="Click to Audition ${ch.name}">${ch.name}</button>
+          <button class="tweak glass-btn w-6 h-6 text-[10px] font-bold ${ch.expanded?'glass-pill-active':''}" data-hint="Open Instrument Tweaker">⚙</button>
+          <button class="sled w-2 h-5 rounded-full ${isSel?'bg-orange-400 shadow-[0_0_8px_#fb923c]':'bg-white/15'}" data-hint="Select Channel for Graph Editor & Piano Roll"></button>
+        `;
+        left.querySelector('.mled').onclick = () => { ch.muted = !ch.muted; renderChannelRack(); renderMixer(); };
+        left.querySelector('.pan').oninput = e => ch.pan = parseFloat(e.target.value);
+        left.querySelector('.vol').oninput = e => ch.vol = parseFloat(e.target.value);
+        left.querySelector('.cname').onclick = () => { ensureAudio(); state.selectedChUid = ch.uid; triggerSynth(audioCtx, masterIn, reverbNode, ch, 1, audioCtx.currentTime, null, {}); if (state.graphOpen) renderGraphEditor(); };
+        left.querySelector('.tweak').onclick = () => { ch.expanded = !ch.expanded; renderChannelRack(); };
+        left.querySelector('.sled').onclick = () => { state.selectedChUid = ch.uid; renderChannelRack(); if (state.graphOpen) renderGraphEditor(); };
+
+        // Step Sequencer Grid (16 or 32 steps grouped in 4-step FL clusters)
+        const grid = document.createElement('div'); grid.className = 'flex-1 grid gap-1';
+        grid.style.gridTemplateColumns = `repeat(${state.stepCount}, minmax(0, 1fr))`;
+        for (let s = 0; s < state.stepCount; s++) {
+          const active = p.steps[s] === 1 || (v.melodic && p.notes.some(n => n.step === s));
+          const b = document.createElement('button'); b.dataset.step = s;
+          b.className = `fl-step h-7 text-[9px] tabular font-bold ${Math.floor(s/4)%2===1?'alt':''}`;
+          if (active) {
+            b.style.background = ch.color; b.style.color = '#050811';
+            b.style.opacity = Math.max(0.45, p.vel[s]);
+            b.style.boxShadow = `0 0 12px ${ch.color}66`;
+          }
+          if (active && v.type==='hihat' && p.rolls[s]>1) b.textContent = p.rolls[s]+'x';
+          if (active && v.type==='dhol') b.textContent = p.dholMode[s][0];
+          const toggleStep = (isAlt) => {
+            ensureAudio();
+            if (isAlt && v.type==='hihat') { p.rolls[s] = p.rolls[s]===3 ? 1 : 3; p.steps[s] = 1; }
+            else if (isAlt && v.type==='dhol') { const ms=['DAG','TIL','FLM']; p.dholMode[s]=ms[(ms.indexOf(p.dholMode[s])+1)%3]; p.steps[s]=1; }
+            else if (active) { p.steps[s] = 0; p.notes = p.notes.filter(n => n.step !== s); }
+            else {
+              p.steps[s] = 1;
+              const rm = ((v.baseOct||4)+1)*12 + NOTE_NAMES.indexOf(state.key);
+              if (v.melodic) p.notes.push({ step:s, midi:rm, len:2, slide:false });
+              triggerSynth(audioCtx, masterIn, reverbNode, ch, 1, audioCtx.currentTime, rm, { roll:p.rolls[s], dholMode:p.dholMode[s] });
+            }
+            renderChannelRack();
+          };
+          b.onclick = e => toggleStep(e.shiftKey);
+          b.oncontextmenu = e => { e.preventDefault(); toggleStep(true); };
+          grid.appendChild(b);
+        }
+        row.appendChild(left); row.appendChild(grid); rowWrap.appendChild(row);
+
+        // Inline Instrument Tweaker Drawer
+        if (ch.expanded) {
+          const sameCat = SOUND_CATALOG.filter(x => x.cat === v.cat);
+          const tw = document.createElement('div');
+          tw.className = 'mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center gap-2.5 text-[11px]';
+          tw.innerHTML = `
+            <div class="flex items-center gap-1">
+              <button class="vp glass-btn px-1.5 text-[10px]">&lt;</button>
+              <select class="vs glass-input px-2 py-0.5 text-[10px] font-semibold">${sameCat.map(sv=>`<option value="${sv.id}" ${sv.id===ch.varietyId?'selected':''}>${sv.name}</option>`).join('')}</select>
+              <button class="vn glass-btn px-1.5 text-[10px]">&gt;</button>
+            </div>
+            <label class="flex items-center gap-1"><span class="text-mut">Tune</span><input class="tn w-14" type="range" min="-12" max="12" value="${ch.tune}" /></label>
+            <label class="flex items-center gap-1"><span class="text-mut">Decay</span><input class="dc w-14" type="range" min="0.3" max="2" step="0.05" value="${ch.decay}" /></label>
+            <label class="flex items-center gap-1"><span class="text-mut">Cutoff</span><input class="ct w-14 accent-mint" type="range" min="0.2" max="2" step="0.05" value="${ch.cutoff}" /></label>
+            <label class="flex items-center gap-1"><span class="text-mut">Drive</span><input class="dr w-14 accent-fl" type="range" min="0" max="80" value="${ch.drive}" /></label>
+            ${v.melodic ? `<button class="prb glass-btn px-2.5 py-0.5 text-[10px] font-bold text-sky-400">Piano Roll</button>` : ''}
+            <button class="del glass-btn px-2 py-0.5 text-[10px] text-rose-400 ml-auto">Remove</button>
+          `;
+          const swap = nid => { const nv=VARIETY_MAP[nid]; if(!nv)return; ch.varietyId=nv.id; ch.name=nv.name; ch.color=nv.color; ch.role=nv.role; ensureAudio(); triggerSynth(audioCtx,masterIn,reverbNode,ch,1,audioCtx.currentTime,null,{}); renderAll(); };
+          tw.querySelector('.vs').onchange = e => swap(e.target.value);
+          tw.querySelector('.vp').onclick = () => { const i=sameCat.findIndex(x=>x.id===ch.varietyId); swap(sameCat[(i-1+sameCat.length)%sameCat.length].id); };
+          tw.querySelector('.vn').onclick = () => { const i=sameCat.findIndex(x=>x.id===ch.varietyId); swap(sameCat[(i+1)%sameCat.length].id); };
+          tw.querySelector('.tn').oninput = e => ch.tune = parseInt(e.target.value,10);
+          tw.querySelector('.dc').oninput = e => ch.decay = parseFloat(e.target.value);
+          tw.querySelector('.ct').oninput = e => ch.cutoff = parseFloat(e.target.value);
+          tw.querySelector('.dr').oninput = e => ch.drive = parseInt(e.target.value,10);
+          const prb = tw.querySelector('.prb'); if (prb) prb.onclick = () => { state.prTargetUid = ch.uid; switchView('pianoroll'); };
+          tw.querySelector('.del').onclick = () => { state.channels = state.channels.filter(x => x.uid !== ch.uid); renderAll(); };
+          rowWrap.appendChild(tw);
+        }
+        wrap.appendChild(rowWrap);
+      });
+      if (state.graphOpen) renderGraphEditor();
+    }
+
+    function renderGraphEditor() {
+      const ch = state.channels.find(c => c.uid === state.selectedChUid) || state.channels[0];
+      if (!ch) return;
+      document.getElementById('graph-ch-name').textContent = ch.name;
+      const p = ch.patterns[state.activePat], bars = document.getElementById('graph-bars');
+      bars.innerHTML = ''; bars.style.gridTemplateColumns = `repeat(${state.stepCount}, minmax(0, 1fr))`;
+      for (let s = 0; s < state.stepCount; s++) {
+        const val = state.graphMode === 'vel' ? p.vel[s] : (p.pitch[s] + 12) / 24;
+        const col = document.createElement('div');
+        col.className = 'h-full flex flex-col justify-end cursor-pointer group';
+        col.innerHTML = `<div class="w-full rounded-t transition-all" style="height:${Math.max(8, Math.round(val*100))}%; background:${state.graphMode==='vel'?ch.color:'#38bdf8'}"></div>`;
+        col.onclick = e => {
+          const rect = col.getBoundingClientRect(), pct = Math.max(0.05, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+          if (state.graphMode === 'vel') p.vel[s] = +pct.toFixed(2);
+          else p.pitch[s] = Math.round(pct * 24 - 12);
+          renderGraphEditor(); renderChannelRack();
+        };
+        bars.appendChild(col);
+      }
+    }
+
+    // --- 8. CUSTOM BEAT MAKER (16-PAD MPC + DEMO vs. CUSTOM SHOWCASE) ---
+    const MPC_KEYS = ['1','2','3','4','q','w','e','r','a','s','d','f','z','x','c','v'];
+    const MPC_LABELS = ['Kick','Clap','Snare','Perc Tap','Closed Hat','Open Hat','808 Bass','Melody','Pad','Pluck','Hook','Vox','Dhol','Tumbi','Violin','Squeak'];
+    function renderMPCPads() {
+      const grid = document.getElementById('mpc-pad-grid'); grid.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const ch = state.channels[i] || createCh(['p_dag','m_tumbi','m_vsolo','p_sqk'][i - 12] || 'k_808');
+        const btn = document.createElement('button'); btn.id = 'mpc-pad-' + i;
+        btn.className = 'mpc-pad h-16 p-2 flex flex-col justify-between text-left';
+        btn.style.borderColor = ch.color + '66';
+        btn.innerHTML = `<span class="text-[9px] text-mut uppercase font-bold">${MPC_KEYS[i]}</span><span class="text-[11px] font-bold truncate w-full" style="color:${ch.color}">${MPC_LABELS[i]}</span>`;
+        btn.onpointerdown = () => triggerMPCPad(i, ch);
+        grid.appendChild(btn);
+      }
+      const sel = document.getElementById('euc-ch-sel'); const prev = sel.value; sel.innerHTML = '';
+      state.channels.forEach(c => { const o=document.createElement('option'); o.value=c.uid; o.textContent=c.name; sel.appendChild(o); });
+      if (prev) sel.value = prev;
+    }
+    function triggerMPCPad(idx, ch) {
+      ensureAudio();
+      const el = document.getElementById('mpc-pad-' + idx);
+      if (el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 110); }
+      triggerSynth(audioCtx, masterIn, reverbNode, ch, 1, audioCtx.currentTime, null, { vel:0.92 });
+      if (state.mpcLiveRec && state.isPlaying && state.channels[idx]) {
+        const s = curStep % state.stepCount;
+        state.channels[idx].patterns[state.activePat].steps[s] = 1;
+        renderChannelRack();
+      }
+    }
+    function renderCustomShowcase() {
+      const dBox = document.getElementById('showcase-demos'), cBox = document.getElementById('showcase-customs');
+      dBox.innerHTML = ''; cBox.innerHTML = '';
+      DEMO_BEATS.slice(0, 24).forEach(b => {
+        const el = document.createElement('div'); el.className = 'p-2 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-1 text-[11px]';
+        el.innerHTML = `<div class="flex justify-between font-bold"><span class="truncate">${b.title}</span><span class="text-orange-400 tabular">${b.bpm}</span></div>
+          <div class="flex gap-1 text-[9px]"><button class="p flex-1 glass-btn py-0.5 text-sky-400 font-bold">Play</button><button class="r flex-1 glass-btn py-0.5 text-emerald-400 font-bold">Remix Custom</button><button class="l glass-btn px-2 py-0.5 text-violet-400 font-bold">Layer B</button></div>`;
+        el.querySelector('.p').onclick = () => loadDemoBeat(b, 'A', true);
+        el.querySelector('.l').onclick = () => loadDemoBeat(b, 'B', true);
+        el.querySelector('.r').onclick = () => { state.customBeats.unshift({ id:'cb_'+Date.now(), title:b.title+' (Remix)', genre:b.genre, bpm:b.bpm, key:b.key, scale:b.scale, channels:build12ChannelsForArch(b.arch,b.key,b.scale) }); saveCustomStore(); renderCustomShowcase(); renderBrowser(); toast('Remixed into Custom Beats','success'); };
+        dBox.appendChild(el);
+      });
+      state.customBeats.forEach(cb => {
+        const el = document.createElement('div'); el.className = 'p-2 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex flex-col gap-1 text-[11px]';
+        el.innerHTML = `<div class="flex justify-between font-bold"><span class="truncate">${cb.title}</span><span class="text-emerald-400 tabular">${cb.bpm}</span></div>
+          <div class="flex gap-1 text-[9px]"><button class="p flex-1 glass-btn py-0.5 text-sky-400 font-bold">Load</button><button class="l flex-1 glass-btn py-0.5 text-violet-400 font-bold">Layer B</button><button class="d glass-btn px-2 py-0.5 text-rose-400">&times;</button></div>`;
+        el.querySelector('.p').onclick = () => loadCustomBeat(cb, 'A', true);
+        el.querySelector('.l').onclick = () => loadCustomBeat(cb, 'B', true);
+        el.querySelector('.d').onclick = () => { state.customBeats = state.customBeats.filter(x => x.id !== cb.id); saveCustomStore(); renderCustomShowcase(); renderBrowser(); };
+        cBox.appendChild(el);
+      });
+    }
+
+    // --- 9. PIANO ROLL, PLAYLIST & MIXER ---
+    function renderPianoRoll() {
+      const sel = document.getElementById('pr-channel-select'); sel.innerHTML = '';
+      const mel = state.channels.filter(c => VARIETY_MAP[c.varietyId]?.melodic);
+      mel.forEach(c => { const o=document.createElement('option'); o.value=c.uid; o.textContent=c.name; sel.appendChild(o); });
+      const ch = mel.find(c => c.uid === state.prTargetUid) || mel[0];
+      const g = document.getElementById('piano-roll-grid');
+      if (!ch) { g.innerHTML = '<div class="p-6 text-xs text-mut text-center">Add a melodic instrument first.</div>'; return; }
+      state.prTargetUid = ch.uid; sel.value = ch.uid;
+      const v = VARIETY_MAP[ch.varietyId], p = ch.patterns[state.activePat];
+      g.innerHTML = ''; const hi = v.baseOct === 2 ? 59 : 83, lo = hi - 24;
+      for (let m = hi; m >= lo; m--) {
+        const inS = isMidiInScale(m, state.key, state.scale), blk = [1,3,6,8,10].includes(m % 12);
+        const r = document.createElement('div'); r.className = 'flex items-center border-b border-white/5 h-6';
+        const kb = document.createElement('button'); kb.className = `w-14 shrink-0 h-full text-[10px] tabular font-bold px-1.5 text-right border-r border-white/10 ${blk?'bg-black/40 text-sec':'bg-white/10'}`;
+        kb.textContent = midiToName(m); kb.onclick = () => { ensureAudio(); triggerSynth(audioCtx, masterIn, reverbNode, ch, 1, audioCtx.currentTime, m, { len:2, slide:state.prSlide }); };
+        const cs = document.createElement('div'); cs.className = 'flex-1 grid h-full'; cs.style.gridTemplateColumns = 'repeat(16,minmax(0,1fr))';
+        for (let s = 0; s < 16; s++) {
+          const note = p.notes.find(n => n.step === s && n.midi === m);
+          const cell = document.createElement('div'); cell.dataset.step = s;
+          cell.className = `h-full border-r border-white/5 cursor-pointer relative ${inS?'bg-sky-400/[0.06] hover:bg-sky-400/20':'hover:bg-white/5'}`;
+          if (note) { const bar=document.createElement('div'); bar.className='absolute inset-y-0.5 left-0.5 right-0.5 rounded text-[9px] font-bold text-slate-950 px-1 flex items-center'; bar.style.background=ch.color; bar.textContent=note.slide?'↗':midiToName(m); cell.appendChild(bar); }
+          cell.onclick = () => {
+            ensureAudio();
+            if (note) { p.notes = p.notes.filter(n => !(n.step===s && n.midi===m)); if (!p.notes.some(n => n.step===s)) p.steps[s]=0; }
+            else {
+              const map = { single:[0], min:[0,3,7], maj:[0,4,7], min7:[0,3,7,10], punjabi:[0,1,4,7] };
+              (map[state.prChord]||[0]).forEach(o => { p.notes.push({step:s, midi:m+o, len:2, slide:state.prSlide}); triggerSynth(audioCtx, masterIn, reverbNode, ch, 1, audioCtx.currentTime, m+o, { len:2, slide:state.prSlide }); });
+              p.steps[s] = 1;
+            }
+            renderPianoRoll(); renderChannelRack();
+          };
+          cs.appendChild(cell);
+        }
+        r.appendChild(kb); r.appendChild(cs); g.appendChild(r);
+      }
+      const vl = document.getElementById('pr-vel-lane'); vl.innerHTML = '';
+      for (let s = 0; s < 16; s++) {
+        const col = document.createElement('div'); col.className = 'h-full flex flex-col justify-end cursor-pointer';
+        col.innerHTML = `<div class="w-full rounded-t" style="height:${Math.round(p.vel[s]*100)}%; background:${ch.color}"></div>`;
+        col.onclick = e => { const rect=col.getBoundingClientRect(); p.vel[s]=+Math.max(0.1,Math.min(1,1-(e.clientY-rect.top)/rect.height)).toFixed(2); renderPianoRoll(); };
+        vl.appendChild(col);
+      }
+    }
+
+    function renderPlaylist() {
+      const g = document.getElementById('playlist-grid'); g.innerHTML = '';
+      const hdr = document.createElement('div'); hdr.className = 'grid grid-cols-[130px_repeat(16,1fr)] gap-1 text-center text-[10px] tabular text-mut pb-1 border-b border-white/10';
+      hdr.innerHTML = `<div class="text-left">TRACK / BAR</div>` + Array.from({length:16}, (_,i) => `<div>${i+1}</div>`).join(''); g.appendChild(hdr);
+      const tracks = [
+        ['Track 1: Main Pat', 'bg-orange-400 text-slate-950'],
+        ['Track 2: Deck B Layer', 'bg-violet-400 text-slate-950'],
+        ['Track 3: Vocal Track', 'bg-emerald-400 text-slate-950']
+      ];
+      tracks.forEach(([label, cls], ti) => {
+        const r = document.createElement('div'); r.className = 'grid grid-cols-[130px_repeat(16,1fr)] gap-1 items-center';
+        r.innerHTML = `<div class="text-xs font-bold truncate">${label}</div>`;
+        for (let b = 0; b < 16; b++) {
+          const on = state.playlist[ti][b] >= 0;
+          const btn = document.createElement('button');
+          btn.className = `h-8 rounded-lg text-[10px] font-bold transition ${on ? cls : 'glass-btn text-mut'}`;
+          btn.textContent = on ? (ti===0 ? `P${state.playlist[ti][b]+1}` : (ti===1 ? 'B' : 'VOX')) : '';
+          btn.onclick = () => { state.playlist[ti][b] = on ? -1 : (ti===0 ? state.activePat : 0); renderPlaylist(); };
+          r.appendChild(btn);
+        }
+        g.appendChild(r);
+      });
+    }
+
+    function renderMixer() {
+      const w = document.getElementById('mixer-strips'); w.innerHTML = '';
+      const addStrip = (lbl, col, vol, pan, m, s, mid, onV, onP, onM, onS) => {
+        const d = document.createElement('div'); d.className = 'w-20 glass-well p-2 flex flex-col items-center gap-1.5 text-center';
+        d.innerHTML = `<div class="w-full h-1 rounded-full" style="background:${col}"></div><div class="text-[10px] font-bold truncate w-full">${lbl}</div>
+          <input type="range" min="-1" max="1" step="0.05" value="${pan}" class="ps w-14" />
+          <div class="flex gap-1"><button class="mb glass-btn w-6 h-5 text-[9px] font-bold ${m?'bg-rose-500 text-white border-transparent':''}">M</button><button class="sb glass-btn w-6 h-5 text-[9px] font-bold ${s?'bg-sky-400 text-slate-950 border-transparent':''}">S</button></div>
+          <div class="flex items-center gap-1.5 h-32"><div class="w-2 h-full rounded-full glass-well overflow-hidden flex flex-col justify-end"><div id="meter-${mid}" class="w-full bg-gradient-to-t from-emerald-400 via-sky-400 to-orange-400 transition-all duration-75" style="height:0%"></div></div><input type="range" min="0" max="1.2" step="0.02" value="${vol}" class="v-fader vs" /></div>`;
+        d.querySelector('.ps').oninput = e => onP(parseFloat(e.target.value));
+        d.querySelector('.vs').oninput = e => onV(parseFloat(e.target.value));
+        d.querySelector('.mb').onclick = onM; d.querySelector('.sb').onclick = onS;
+        w.appendChild(d);
+      };
+      addStrip('MASTER', '#fb923c', state.master.vol, 0, false, false, 'master', v=>{state.master.vol=v;updateMasterBus();}, ()=>{}, ()=>{}, ()=>{});
+      state.channels.forEach(ch => addStrip(`M${ch.mixerTrack} ${ch.name}`, ch.color, ch.vol, ch.pan, ch.muted, ch.solo, ch.uid, v=>ch.vol=v, p=>ch.pan=p, ()=>{ch.muted=!ch.muted;renderAll();}, ()=>{ch.solo=!ch.solo;renderAll();}));
+    }
+
+    // --- 10. REAL WORKING VOCAL AUTO-TUNE DSP ---
+    function detectPitchAutocorr(frame, sr) {
+      let rms=0; for(let i=0;i<frame.length;i++) rms+=frame[i]*frame[i];
+      if(Math.sqrt(rms/frame.length)<0.012) return -1;
+      const minL=Math.floor(sr/780), maxL=Math.floor(sr/75); let bL=-1, bC=0;
+      for(let lag=minL;lag<=maxL&&lag<frame.length/2;lag++){
+        let c=0,n1=0,n2=0; for(let i=0;i<frame.length-lag;i+=2){c+=frame[i]*frame[i+lag];n1+=frame[i]*frame[i];n2+=frame[i+lag]*frame[i+lag];}
+        const val=c/(Math.sqrt(n1*n2)||1); if(val>bC&&val>0.55){bC=val;bL=lag;}
+      }
+      return bL>0?sr/bL:-1;
+    }
+    function processAutoTuneBuffer(raw) {
+      if (!state.autoTune.on) return raw;
+      const sr=raw.sampleRate, inp=raw.getChannelData(0), len=inp.length, outBuf=audioCtx.createBuffer(1,len,sr), out=outBuf.getChannelData(0), norm=new Float32Array(len);
+      const win=1024, hop=256, hann=new Float32Array(win), frame=new Float32Array(win);
+      for(let i=0;i<win;i++) hann[i]=0.5*(1-Math.cos((2*Math.PI*i)/(win-1)));
+      const str=state.autoTune.strength/100, alp=Math.min(0.95,state.autoTune.speed/120), shR=Math.pow(2,state.autoTune.shift/12);
+      let smR=1, inN='--', outN='--', cents=0;
+      for(let pos=0;pos+win<len;pos+=hop){
+        for(let i=0;i<win;i++) frame[i]=inp[pos+i];
+        const f0=detectPitchAutocorr(frame,sr); let tR=shR;
+        if(f0>75&&f0<780){const m=freqToMidi(f0),tm=nearestScaleMidi(m,state.key,state.scale); tR=Math.pow(2,((tm-m)*str)/12)*shR; inN=midiToName(m); outN=midiToName(tm+state.autoTune.shift); cents=Math.round((tm-m)*100);}
+        smR=smR*alp+tR*(1-alp);
+        for(let i=0;i<win;i++){const ri=i*smR,i0=Math.floor(ri)%win,i1=(i0+1)%win,fr=ri-Math.floor(ri); out[pos+i]+=(frame[i0]*(1-fr)+frame[i1]*fr)*hann[i]; norm[pos+i]+=hann[i];}
+      }
+      for(let i=0;i<len;i++) if(norm[i]>0.001) out[i]=Math.max(-0.98,Math.min(0.98,out[i]/norm[i]));
+      drawAutoTuneDial(inN,outN,cents); return outBuf;
+    }
+    function drawAutoTuneDial(inN='--',outN='--',cents=0) {
+      document.getElementById('at-in-note').textContent=inN; document.getElementById('at-out-note').textContent=outN; document.getElementById('at-cents').textContent=(cents>0?'+':'')+cents+'c';
+      const cv=document.getElementById('autotune-dial'), cx=cv.getContext('2d'), w=cv.width, h=cv.height; cx.clearRect(0,0,w,h);
+      const x0=w/2, y0=h-12, r=74;
+      cx.beginPath(); cx.arc(x0,y0,r,Math.PI,2*Math.PI); cx.strokeStyle='rgba(148,163,184,0.22)'; cx.lineWidth=8; cx.lineCap='round'; cx.stroke();
+      cx.beginPath(); cx.arc(x0,y0,r,Math.PI*1.44,Math.PI*1.56); cx.strokeStyle='#34d399'; cx.lineWidth=8; cx.stroke();
+      const ang=Math.PI*1.5+(Math.max(-50,Math.min(50,cents))/50)*(Math.PI*0.45);
+      cx.beginPath(); cx.moveTo(x0,y0); cx.lineTo(x0+Math.cos(ang)*(r-8),y0+Math.sin(ang)*(r-8)); cx.strokeStyle='#38bdf8'; cx.lineWidth=2.5; cx.stroke();
+      cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text-primary'); cx.font='700 18px -apple-system, Inter, sans-serif'; cx.textAlign='center'; cx.fillText(outN,x0,y0-18);
+    }
+
+    let mediaRec=null, micStream=null, recChunks=[];
+    function connectVocalFX(ctx,src,dest,irBuf,vol){
+      let cur=src;
+      if(state.vocalFX.comp){const c=ctx.createDynamicsCompressor();c.threshold.value=-18;c.ratio.value=4.5;cur.connect(c);cur=c;}
+      if(state.vocalFX.eq){const eq=ctx.createBiquadFilter();eq.type='highshelf';eq.frequency.value=3600;eq.gain.value=5.5;cur.connect(eq);cur=eq;}
+      const g=ctx.createGain(); g.gain.value=vol; cur.connect(g); g.connect(dest);
+      if(state.vocalFX.reverb&&irBuf){const cv=ctx.createConvolver();cv.buffer=irBuf;const w=ctx.createGain();w.gain.value=0.3;cur.connect(cv);cv.connect(w);w.connect(g);}
+      if(state.vocalFX.delay){const dl=ctx.createDelay();dl.delayTime.value=Math.min(0.45,(60/state.bpm)/2);const fb=ctx.createGain();fb.gain.value=0.25;const w=ctx.createGain();w.gain.value=0.2;cur.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(w);w.connect(g);}
+    }
+    function stopVocalTakes(){activeVocalSrcs.forEach(s=>{try{s.stop();}catch(e){}});activeVocalSrcs=[];}
+    function triggerVocalTakes(st){
+      stopVocalTakes(); const off=state.latencyMs/1000;
+      state.takes.forEach(t=>{
+        const buf=state.autoTune.on?(t.tunedBuffer||t.rawBuffer):t.rawBuffer;
+        if(t.muted||!buf)return; const src=audioCtx.createBufferSource(); src.buffer=buf;
+        connectVocalFX(audioCtx,src,masterIn,reverbIR,t.vol); src.start(st,Math.min(off,Math.max(0,buf.duration-0.05))); activeVocalSrcs.push(src);
+      });
+    }
+    async function toggleRecord(){
+      if(state.isRecording){if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop(); state.isRecording=false; stopPlay(); document.getElementById('rec-text').textContent='Rec'; document.getElementById('rec-btn').classList.remove('rec-pulsing'); return;}
+      ensureAudio();
+      try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}});}
+      catch(e){toast('Mic unavailable. Click "Load Demo Vocal" to test Auto-Tune.','info'); return;}
+      if (document.getElementById('countin-check').checked) {
+        const ov=document.getElementById('countin-overlay'), nm=document.getElementById('countin-num');
+        ov.classList.remove('hidden'); ov.classList.add('flex');
+        const bd=(60/state.bpm)*1000;
+        for(let i=4;i>=1;i--){nm.textContent=i; playMetro(audioCtx,masterIn,audioCtx.currentTime,i===4); await new Promise(r=>setTimeout(r,bd));}
+        ov.classList.add('hidden'); ov.classList.remove('flex');
+      }
+      recChunks=[]; mediaRec=new MediaRecorder(micStream);
+      mediaRec.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+      mediaRec.onstop=async()=>{
+        const raw=await audioCtx.decodeAudioData(await new Blob(recChunks,{type:'audio/webm'}).arrayBuffer());
+        state.takes.push({id:'vk_'+Date.now(),name:`Vocal Take ${state.takes.length+1}`,rawBuffer:raw,tunedBuffer:processAutoTuneBuffer(raw),duration:raw.duration.toFixed(1)+'s',vol:1,muted:false});
+        renderVocalTakes(); toast('Vocal recorded & Auto-Tuned','success');
+        if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+      };
+      state.isRecording=true; document.getElementById('rec-text').textContent='Stop'; document.getElementById('rec-btn').classList.add('rec-pulsing'); mediaRec.start(); if(!state.isPlaying)startPlay();
+    }
+    function loadDemoVocal(){
+      ensureAudio(); const sr=audioCtx.sampleRate, len=Math.floor(sr*(60/state.bpm)*4), raw=audioCtx.createBuffer(1,len,sr), d=raw.getChannelData(0);
+      const r=60+NOTE_NAMES.indexOf(state.key), phs=[r+0.35,r+2.4,r+3.35,r+6.65,r+7.4,r+5.35,r+3.4,r+0.3], seg=Math.floor(len/phs.length); let ph=0;
+      for(let i=0;i<len;i++){const s=Math.min(phs.length-1,Math.floor(i/seg)), env=Math.sin(Math.PI*((i%seg)/seg)); ph+=(2*Math.PI*midiToFreq(phs[s]))/sr; d[i]=(Math.sin(ph)*0.55+Math.sin(ph*2)*0.3)*env*0.45;}
+      state.takes.push({id:'demo_'+Date.now(),name:`Demo Vocal (${state.key} ${state.scale})`,rawBuffer:raw,tunedBuffer:processAutoTuneBuffer(raw),duration:raw.duration.toFixed(1)+'s',vol:0.95,muted:false});
+      renderVocalTakes(); toast('Demo Vocal loaded & Auto-Tuned','success');
+    }
+    function renderVocalTakes(){
+      const w=document.getElementById('vocal-takes-container');
+      if(!state.takes.length){w.innerHTML='<div class="text-xs text-mut p-5 text-center glass-well">No vocal takes yet. Record with mic or click Load Demo Vocal.</div>';return;}
+      w.innerHTML=''; state.takes.forEach(t=>{
+        const el=document.createElement('div'); el.className='glass-well p-2 flex items-center justify-between gap-2 text-xs';
+        el.innerHTML=`<span class="font-bold truncate">${t.name} <span class="text-mut tabular">(${t.duration})</span></span><div class="flex items-center gap-1.5"><input class="tv w-16 accent-mint" type="range" min="0" max="1.5" step="0.02" value="${t.vol}" /><button class="tm glass-btn w-6 h-6 text-[10px] font-bold ${t.muted?'bg-rose-500 text-white border-transparent':''}">M</button><button class="td glass-btn w-6 h-6 text-rose-400">&times;</button></div>`;
+        el.querySelector('.tv').oninput=e=>t.vol=parseFloat(e.target.value);
+        el.querySelector('.tm').onclick=()=>{t.muted=!t.muted;renderVocalTakes();};
+        el.querySelector('.td').onclick=()=>{state.takes=state.takes.filter(x=>x.id!==t.id);renderVocalTakes();};
+        w.appendChild(el);
+      });
+    }
+
+    // --- 11. OFFLINE WAV EXPORT & GEMINI AI ---
+    async function exportWAV(mode) {
+      const st=document.getElementById('exp-status'); st.classList.remove('hidden');
+      const srcT=document.getElementById('exp-source').value, bars=srcT==='song'?16:4, stepDur=getStepDur(), sr=44100;
+      const offCtx=new OfflineAudioContext(2,Math.ceil(sr*(bars*16*stepDur+0.8)),sr);
+      const m=buildMasterChain(offCtx,offCtx.destination), offIR=createIR(offCtx,1.5,2.4), offRev=offCtx.createConvolver(); offRev.buffer=offIR;
+      const rg=offCtx.createGain(); rg.gain.value=state.master.rev; offRev.connect(rg); rg.connect(m.inp);
+
+      if (mode !== 'vox') {
+        for (let b = 0; b < bars; b++) {
+          const pi = srcT==='song' ? state.playlist[0][b%16] : state.activePat;
+          if (pi >= 0) {
+            for (let s = 0; s < 16; s++) {
+              const t = (b*16+s)*stepDur + ((s%2===1)?stepDur*(state.swing/100)*0.65:0);
+              state.channels.forEach(ch => {
+                if (!isChAudible(state.channels, ch)) return;
+                const p=ch.patterns[pi], v=VARIETY_MAP[ch.varietyId]; if(!p||!v) return;
+                if(v.melodic){const ns=p.notes.filter(n=>n.step===s); if(ns.length)ns.forEach(n=>triggerSynth(offCtx,m.inp,offRev,ch,1,t,n.midi,{vel:p.vel[s],len:n.len,slide:n.slide,stepDur})); else if(p.steps[s])triggerSynth(offCtx,m.inp,offRev,ch,1,t,null,{vel:p.vel[s],stepDur});}
+                else if(p.steps[s]) triggerSynth(offCtx,m.inp,offRev,ch,1,t,null,{vel:p.vel[s],roll:p.rolls[s],dholMode:p.dholMode[s],stepDur});
+              });
+            }
+          }
+        }
+      }
+      if ((mode==='full'||mode==='vox') && state.takes.length) {
+        const off = state.latencyMs/1000;
+        state.takes.forEach(t => { if(t.muted)return; const buf=state.autoTune.on?(t.tunedBuffer||t.rawBuffer):t.rawBuffer; if(!buf)return; const s=offCtx.createBufferSource(); s.buffer=buf; connectVocalFX(offCtx,s,m.inp,offIR,t.vol); s.start(0,Math.min(off,Math.max(0,buf.duration-0.05))); });
+      }
+      try {
+        const ren=await offCtx.startRendering(), nc=ren.numberOfChannels, len=ren.length*nc*2, ab=new ArrayBuffer(44+len), dv=new DataView(ab);
+        const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+        ws(0,'RIFF'); dv.setUint32(4,36+len,true); ws(8,'WAVE'); ws(12,'fmt '); dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,nc,true);
+        dv.setUint32(24,sr,true); dv.setUint32(28,sr*nc*2,true); dv.setUint16(32,nc*2,true); dv.setUint16(34,16,true); ws(36,'data'); dv.setUint32(40,len,true);
+        const chs=[ren.getChannelData(0),ren.getChannelData(1)]; let o=44;
+        for(let i=0;i<ren.length;i++) for(let c=0;c<nc;c++){const x=Math.max(-1,Math.min(1,chs[c][i])); dv.setInt16(o,x<0?x*0x8000:x*0x7FFF,true); o+=2;}
+        const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'})); a.download=`${document.getElementById('exp-filename').value.trim()||'BeatForge_FL'}_${mode}.wav`; a.click();
+        toast(`Exported ${mode}.wav`, 'success'); document.getElementById('export-modal').classList.add('hidden');
+      } finally { st.classList.add('hidden'); }
+    }
+
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`;
+    async function callGemini(payload) {
+      let d=1000;
+      for(let i=0;i<3;i++){try{const r=await fetch(GEMINI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(!r.ok)throw new Error(r.status); return await r.json();}catch(e){if(i===2)throw e; await new Promise(res=>setTimeout(res,d)); d*=2;}}
+    }
+    async function runAIBeatGen(alsoSave=false) {
+      const q=document.getElementById('ai-beat-input').value.trim(); if(!q)return toast('Describe a beat first','info');
+      const btn=document.getElementById('ai-gen-beat-btn'); btn.disabled=true; btn.textContent='Composing...';
+      try {
+        const res=await callGemini({contents:[{parts:[{text:`Return JSON for "${q}": {"title":string,"bpm":int(75-165),"key":"C"|"D"|"E"|"F"|"G"|"A","scale":"minor"|"major"|"bhairavi","arch":"bhangra"|"mxrci"|"violin"|"jersey"|"afro"|"trap"}`}]}],generationConfig:{responseMimeType:"application/json"}});
+        const p=JSON.parse(res?.candidates?.[0]?.content?.parts?.[0]?.text);
+        loadDemoBeat({title:p.title||q,bpm:p.bpm||98,key:p.key||'D',scale:p.scale||'minor',swing:16,arch:p.arch||'mxrci'},'A',true);
+        if(alsoSave){state.customBeats.unshift({id:'cb_'+Date.now(),title:p.title||q,genre:'AI Custom',bpm:state.bpm,key:state.key,scale:state.scale,channels:JSON.parse(JSON.stringify(state.channels))}); saveCustomStore(); renderBrowser(); renderCustomShowcase();}
+        switchView('rack');
+      } catch(e){ loadDemoBeat(DEMO_BEATS[0],'A',true); }
+      finally{ btn.disabled=false; btn.textContent='Generate into Channel Rack'; }
+    }
+    async function runAILyrics() {
+      const lang=document.getElementById('ai-lyric-lang').value, top=document.getElementById('ai-lyric-topic').value.trim()||'Midnight Studio', btn=document.getElementById('ai-gen-lyrics-btn');
+      btn.disabled=true; btn.textContent='Writing...';
+      try{const res=await callGemini({contents:[{parts:[{text:`Write a 4-bar Hook & 4-bar Verse in ${lang} for a ${state.bpm} BPM beat in ${state.key} ${state.scale} about "${top}".`}]}]}); document.getElementById('ai-lyrics-out').textContent=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';}
+      catch(e){document.getElementById('ai-lyrics-out').textContent=`[Hook — ${lang}]\nMidnight glass, heavy 808s te dhol di beat,\n${state.bpm} BPM te studio on repeat.`;}
+      finally{btn.disabled=false; btn.textContent='Write Hook & Verse';}
+    }
+
+    // --- 12. METERS, RENDER ALL & EVENT WIRING ---
+    function animateMeters() {
+      requestAnimationFrame(animateMeters);
+      const sp=document.getElementById('spec-canvas').getContext('2d'); sp.clearRect(0,0,110,24);
+      if (masterAnalyser && state.isPlaying) {
+        const fd=new Uint8Array(masterAnalyser.frequencyBinCount); masterAnalyser.getByteFrequencyData(fd);
+        let peak=0;
+        for(let i=0;i<18;i++){const v=fd[i]/255; peak=Math.max(peak,v); const h=Math.max(2,v*20); sp.fillStyle=i%2===0?'#38bdf8':'#fb923c'; sp.beginPath(); sp.roundRect(i*6,22-h,3.5,h,2); sp.fill();}
+        const mel=document.getElementById('meter-master'); if(mel) mel.style.height=Math.round(peak*100)+'%';
+      }
+      Object.keys(channelMeters).forEach(k=>{if(channelMeters[k]>0.01){channelMeters[k]*=0.86; const el=document.getElementById('meter-'+k); if(el)el.style.height=Math.round(channelMeters[k]*100)+'%';}});
+    }
+
+    function renderAll() { renderBrowser(); renderChannelRack(); renderMPCPads(); renderCustomShowcase(); renderPianoRoll(); renderPlaylist(); renderMixer(); renderVocalTakes(); }
+    function switchView(id) {
+      document.querySelectorAll('.daw-view').forEach(v=>{v.classList.add('hidden'); v.classList.remove('flex','grid');});
+      const t=document.getElementById('view-'+id); t.classList.remove('hidden');
+      t.classList.add(['mixer','custom','vocals','ai'].includes(id)?'grid':'flex');
+      document.querySelectorAll('.daw-tab').forEach(b=>b.className=b.dataset.view===id?'daw-tab px-3 py-1 rounded-full text-[11px] font-bold glass-pill-active whitespace-nowrap':'daw-tab px-3 py-1 rounded-full text-[11px] font-semibold text-sec whitespace-nowrap');
+      if(id==='pianoroll')renderPianoRoll(); if(id==='playlist')renderPlaylist(); if(id==='mixer')renderMixer(); if(id==='custom')renderCustomShowcase();
+    }
+    function toast(msg, type='info') {
+      const c=document.getElementById('toast-container'), d=document.createElement('div');
+      const acc = type==='success'?'border-emerald-400/40 text-emerald-400':(type==='error'?'border-rose-400/40 text-rose-400':'border-sky-400/40 text-sky-400');
+      d.className=`glass-capsule px-4 py-2 text-xs font-bold transition-opacity duration-300 ${acc}`;
+      d.textContent=msg; c.appendChild(d); setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300);},2500);
+    }
+
+    // Live FL Studio Hint Bar
+    document.addEventListener('mouseover', e => {
+      const el = e.target.closest('[data-hint]');
+      if (el) document.getElementById('fl-hint-text').textContent = el.dataset.hint;
+    });
+
+    // macOS 27 Glass Clarity Slider & Theme Toggle
+    document.getElementById('glass-clarity-slider').oninput = e => {
+      const v = parseInt(e.target.value, 10);
+      document.documentElement.style.setProperty('--glass-alpha', (v / 100).toFixed(2));
+      document.documentElement.style.setProperty('--glass-blur', Math.round(14 + (v / 100) * 28) + 'px');
+    };
+    document.getElementById('theme-toggle-btn').onclick = () => {
+      const h = document.documentElement, next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      h.setAttribute('data-theme', next);
+      drawAutoTuneDial(document.getElementById('at-in-note').textContent, document.getElementById('at-out-note').textContent, 0);
+      toast(next === 'light' ? 'macOS 27 Light Frosted Glass' : 'macOS 27 Dark Obsidian Glass', 'info');
+    };
+    document.getElementById('toggle-sidebar-btn').onclick = () => document.getElementById('fl-sidebar').classList.toggle('hidden');
+
+    // Wire All Controls
+    document.querySelectorAll('.daw-tab').forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.querySelectorAll('.btab-btn').forEach(b => b.onclick = () => { state.browserTab = b.dataset.btab; renderBrowser(); });
+    document.getElementById('browser-search').oninput = renderBrowser;
+    document.getElementById('play-btn').onclick = () => state.isPlaying ? stopPlay() : startPlay();
+    document.getElementById('stop-btn').onclick = stopPlay;
+    document.getElementById('rec-btn').onclick = toggleRecord; document.getElementById('vocal-rec-btn').onclick = toggleRecord;
+    document.getElementById('load-demo-vocal-btn').onclick = loadDemoVocal;
+    document.getElementById('mode-pat-btn').onclick = () => { state.playMode='PAT'; document.getElementById('mode-pat-btn').className='px-2.5 py-1 rounded-full text-[10px] font-bold glass-pill-active'; document.getElementById('mode-song-btn').className='px-2.5 py-1 rounded-full text-[10px] font-bold text-sec'; };
+    document.getElementById('mode-song-btn').onclick = () => { state.playMode='SONG'; document.getElementById('mode-song-btn').className='px-2.5 py-1 rounded-full text-[10px] font-bold glass-pill-active'; document.getElementById('mode-pat-btn').className='px-2.5 py-1 rounded-full text-[10px] font-bold text-sec'; };
+    document.getElementById('metro-btn').onclick = e => { state.metronome=!state.metronome; e.currentTarget.classList.toggle('text-orange-400',state.metronome); };
+    document.getElementById('bpm-input').onchange = e => { state.bpm=Math.max(60,Math.min(200,parseInt(e.target.value,10)||98)); e.target.value=state.bpm; };
+    let lt=0; document.getElementById('tap-tempo-btn').onclick = () => { const n=performance.now(); if(lt&&n-lt<2000){state.bpm=Math.max(60,Math.min(200,Math.round(60000/(n-lt)))); document.getElementById('bpm-input').value=state.bpm;} lt=n; };
+    document.getElementById('pat-select').onchange = e => { state.activePat=parseInt(e.target.value,10); renderChannelRack(); renderPianoRoll(); };
+    document.getElementById('master-key').onchange = e => { state.key=e.target.value; renderPianoRoll(); };
+    document.getElementById('master-scale').onchange = e => { state.scale=e.target.value; renderPianoRoll(); };
+    document.getElementById('swing-slider').oninput = e => { state.swing=parseInt(e.target.value,10); document.getElementById('swing-val').textContent=state.swing+'%'; };
+    document.getElementById('master-vol').oninput = e => { state.master.vol=parseFloat(e.target.value); updateMasterBus(); };
+
+    // Deck B Layer Controls
+    document.getElementById('ab-xfade').oninput = e => state.xfade = parseInt(e.target.value, 10);
+    document.getElementById('deckB-mute').onclick = e => { state.deckB.muted=!state.deckB.muted; e.target.classList.toggle('bg-rose-500',state.deckB.muted); e.target.classList.toggle('text-white',state.deckB.muted); };
+    document.getElementById('deckB-stem').onchange = e => state.deckB.stem = e.target.value;
+    document.getElementById('deckB-clear').onclick = () => { state.deckB.channels=[]; state.deckB.title='None (Load Demo/Custom)'; document.getElementById('deckB-title').textContent=state.deckB.title; toast('Cleared Deck B Layer','info'); };
+
+    // Channel Rack & Graph Editor
+    document.querySelectorAll('.step-len-btn').forEach(b => b.onclick = () => { state.stepCount=parseInt(b.dataset.steps,10); document.querySelectorAll('.step-len-btn').forEach(x=>x.className='step-len-btn px-2.5 py-0.5 rounded-full font-semibold text-sec'); b.className='step-len-btn px-2.5 py-0.5 rounded-full font-bold glass-pill-active'; renderChannelRack(); });
+    document.getElementById('toggle-graph-btn').onclick = () => { state.graphOpen=!state.graphOpen; const d=document.getElementById('fl-graph-drawer'); d.classList.toggle('hidden',!state.graphOpen); d.classList.toggle('flex',state.graphOpen); if(state.graphOpen) renderGraphEditor(); };
+    document.querySelectorAll('.gmode-btn').forEach(b => b.onclick = () => { state.graphMode=b.dataset.gmode; document.querySelectorAll('.gmode-btn').forEach(x=>x.className='gmode-btn px-2.5 py-0.5 rounded-full font-semibold text-sec'); b.className='gmode-btn px-2.5 py-0.5 rounded-full font-bold glass-pill-active'; renderGraphEditor(); });
+    document.getElementById('rack-clear-pat').onclick = () => { state.channels.forEach(c => c.patterns[state.activePat] = createEmptyPat()); renderChannelRack(); renderPianoRoll(); };
+    document.getElementById('rack-save-custom').onclick = () => { state.customBeats.unshift({ id:'cb_'+Date.now(), title:`${state.deckATitle} (Custom)`, genre:'Custom', bpm:state.bpm, key:state.key, scale:state.scale, channels:JSON.parse(JSON.stringify(state.channels)) }); saveCustomStore(); renderBrowser(); renderCustomShowcase(); toast('Saved Channel Rack to Custom Beats','success'); };
+
+    // Custom Beat Maker
+    document.getElementById('mpc-rec-btn').onclick = e => { state.mpcLiveRec=!state.mpcLiveRec; e.currentTarget.classList.toggle('rec-pulsing',state.mpcLiveRec); if(state.mpcLiveRec&&!state.isPlaying)startPlay(); toast(state.mpcLiveRec?'LIVE TAP REC ON':'LIVE TAP REC OFF','info'); };
+    document.getElementById('euc-apply-btn').onclick = () => {
+      const uid=document.getElementById('euc-ch-sel').value, ch=state.channels.find(c=>c.uid===uid); if(!ch)return;
+      const pulses=Math.max(1,Math.min(16,parseInt(document.getElementById('euc-pulses').value,10)||5));
+      const p=ch.patterns[state.activePat]; p.steps.fill(0);
+      for(let i=0;i<pulses;i++) p.steps[Math.floor((i*16)/pulses)]=1;
+      renderChannelRack(); toast(`Euclidean (${pulses}/16) applied to ${ch.name}`,'success');
+    };
+    document.getElementById('cb-blank-btn').onclick = () => { state.channels=DEFAULT_12.map((v,i)=>createCh(v,i+1)); state.deckATitle='Blank Custom Beat'; document.getElementById('deckA-title').textContent=state.deckATitle; renderAll(); toast('Blank 12-Channel Canvas Ready','info'); };
+    document.getElementById('cb-rand-btn').onclick = () => { state.channels.slice(0,6).forEach(c=>{const p=c.patterns[state.activePat]; for(let i=0;i<16;i++) p.steps[i]=Math.random()>0.72?1:0;}); renderChannelRack(); toast('Randomized Drum Pattern','info'); };
+    document.getElementById('cb-save-btn').onclick = () => {
+      const nm=document.getElementById('cb-name-in').value.trim()||`Custom Beat ${state.customBeats.length+1}`, g=document.getElementById('cb-genre-in').value.trim()||'Custom';
+      state.customBeats.unshift({ id:'cb_'+Date.now(), title:nm, genre:g, bpm:state.bpm, key:state.key, scale:state.scale, channels:JSON.parse(JSON.stringify(state.channels)) });
+      saveCustomStore(); renderCustomShowcase(); renderBrowser(); toast(`Saved "${nm}"`,'success');
+    };
+    document.getElementById('cb-export-pack').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state.customBeats)],{type:'application/json'})); a.download='BeatForge_FL_CustomPack.json'; a.click(); };
+    document.getElementById('cb-import-pack').onchange = e => { const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{state.customBeats=[...JSON.parse(r.result),...state.customBeats]; saveCustomStore(); renderCustomShowcase(); renderBrowser(); toast('Imported Beat Pack','success');}; r.readAsText(f); };
+
+    // Piano Roll, Playlist, Mixer FX, Auto-Tune, AI, Modals
+    document.getElementById('pr-channel-select').onchange = e => { state.prTargetUid=e.target.value; renderPianoRoll(); };
+    document.querySelectorAll('.pr-chord-btn').forEach(b=>b.onclick=()=>{state.prChord=b.dataset.chord; document.querySelectorAll('.pr-chord-btn').forEach(x=>x.className='pr-chord-btn px-2 py-0.5 rounded-full font-semibold text-sec'); b.className='pr-chord-btn px-2 py-0.5 rounded-full font-bold glass-pill-active';});
+    document.getElementById('pr-slide-btn').onclick = e => { state.prSlide=!state.prSlide; e.target.textContent=`Slide/Glide: ${state.prSlide?'On':'Off'}`; e.target.classList.toggle('glass-pill-active',state.prSlide); };
+    document.getElementById('pr-clear-btn').onclick = () => { const ch=state.channels.find(c=>c.uid===state.prTargetUid); if(!ch)return; ch.patterns[state.activePat].notes=[]; ch.patterns[state.activePat].steps.fill(0); renderPianoRoll(); renderChannelRack(); };
+    document.getElementById('auto-arrange-btn').onclick = () => { state.playlist[0]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; state.playlist[1]=[-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,-1,-1]; state.playlist[2]=[-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1]; renderPlaylist(); toast('Auto-Arranged 16 Bars','success'); };
+    document.getElementById('clear-playlist-btn').onclick = () => { state.playlist.forEach(r=>r.fill(-1)); renderPlaylist(); };
+
+    document.getElementById('fx-punch-btn').onclick = e => { state.master.heavyPunch=!state.master.heavyPunch; updateMasterBus(); e.target.textContent=state.master.heavyPunch?'ON':'OFF'; };
+    document.getElementById('fx-drive').oninput = e => { state.master.drive808=parseInt(e.target.value,10); document.getElementById('fx-drive-v').textContent=state.master.drive808+'%'; };
+    document.getElementById('fx-sub').oninput = e => { state.master.subBoost=parseFloat(e.target.value); document.getElementById('fx-sub-v').textContent='+'+state.master.subBoost; updateMasterBus(); };
+    document.getElementById('fx-eq-lo').oninput = e => { state.master.eqLo=parseFloat(e.target.value); updateMasterBus(); };
+    document.getElementById('fx-eq-mid').oninput = e => { state.master.eqMid=parseFloat(e.target.value); updateMasterBus(); };
+    document.getElementById('fx-eq-hi').oninput = e => { state.master.eqHi=parseFloat(e.target.value); updateMasterBus(); };
+    document.getElementById('fx-rev').oninput = e => { state.master.rev=parseFloat(e.target.value); updateMasterBus(); };
+    document.getElementById('fx-del').oninput = e => { state.master.del=parseFloat(e.target.value); updateMasterBus(); };
+
+    document.getElementById('at-power-btn').onclick = e => { state.autoTune.on=!state.autoTune.on; e.target.textContent=state.autoTune.on?'ON':'OFF'; e.target.className=state.autoTune.on?'px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950':'glass-btn px-3 py-1 text-xs font-bold text-sec'; };
+    document.getElementById('at-speed').oninput = e => { state.autoTune.speed=parseInt(e.target.value,10); document.getElementById('at-speed-val').textContent=state.autoTune.speed+'ms'; };
+    document.getElementById('at-strength').oninput = e => { state.autoTune.strength=parseInt(e.target.value,10); document.getElementById('at-strength-val').textContent=state.autoTune.strength+'%'; };
+    document.getElementById('at-shift').oninput = e => { state.autoTune.shift=parseInt(e.target.value,10); document.getElementById('at-shift-val').textContent=state.autoTune.shift+' st'; };
+    document.getElementById('at-apply-all-btn').onclick = () => { if(!state.takes.length)return toast('Load Demo Vocal or record first','info'); ensureAudio(); state.takes.forEach(t=>t.tunedBuffer=processAutoTuneBuffer(t.rawBuffer)); toast('Auto-Tune baked to all takes','success'); };
+    document.getElementById('latency-ms').oninput = e => { state.latencyMs=parseInt(e.target.value,10); document.getElementById('latency-ms-val').textContent=state.latencyMs+'ms'; };
+    document.querySelectorAll('.vfx-btn').forEach(b=>b.onclick=()=>{const k=b.dataset.vfx; state.vocalFX[k]=!state.vocalFX[k]; b.className=state.vocalFX[k]?'vfx-btn glass-btn px-3 py-1 text-xs font-bold text-sky-400 border-sky-400/35':'vfx-btn glass-btn px-3 py-1 text-xs font-semibold text-sec';});
+
+    document.getElementById('ai-gen-beat-btn').onclick = () => runAIBeatGen(false);
+    document.getElementById('ai-gen-save-btn').onclick = () => runAIBeatGen(true);
+    document.getElementById('ai-gen-lyrics-btn').onclick = runAILyrics;
+    document.getElementById('ai-copy-lyrics').onclick = () => { const ta=document.createElement('textarea'); ta.value=document.getElementById('ai-lyrics-out').textContent; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Lyrics copied','success'); };
+
+    const bindModal = (o, c, m) => { const el=document.getElementById(m); document.getElementById(o).onclick=()=>{el.classList.remove('hidden');el.classList.add('flex');}; document.getElementById(c).onclick=()=>{el.classList.add('hidden');el.classList.remove('flex');}; };
+    bindModal('export-btn','close-export-btn','export-modal'); bindModal('rights-open-btn','close-rights-btn','rights-modal');
+    document.getElementById('ok-rights-btn').onclick = () => document.getElementById('rights-modal').classList.add('hidden');
+    document.getElementById('exp-full-btn').onclick = () => exportWAV('full');
+    document.getElementById('exp-inst-btn').onclick = () => exportWAV('inst');
+    document.getElementById('exp-vox-btn').onclick = () => exportWAV('vox');
+    document.getElementById('download-cert-btn').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([`BEATFORGE FL — macOS 27 LIQUID GLASS STUDIO\n100% SYNTHESIZED COMMERCIAL RIGHTS CERTIFICATE\nDate: ${new Date().toISOString()}\nBeat: ${state.deckATitle} | BPM: ${state.bpm} | Key: ${state.key} ${state.scale}\nAll 100+ instruments are 100% Web Audio API synthesized with zero copyrighted samples.`],{type:'text/plain'})); a.download='BeatForge_FL_Rights_Certificate.txt'; a.click(); };
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); state.isPlaying ? stopPlay() : startPlay(); return; }
+      const padIdx = MPC_KEYS.indexOf(e.key.toLowerCase());
+      if (padIdx !== -1) triggerMPCPad(padIdx, state.channels[padIdx] || createCh('k_808'));
+    });
+
+    window.onload = () => {
+      initCustomBeats();
+      loadDemoBeat(DEMO_BEATS[0], 'A', false);
+      drawAutoTuneDial('--', '--', 0);
+      animateMeters();
+    };
+  </script>
+</body>
+</html>
