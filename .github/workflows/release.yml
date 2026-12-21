@@ -82,7 +82,8 @@ jobs:
         run: |
           npm run build:android
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/BeatForge.FL-1.0.0-android.apk
+          VER=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/BeatForge.FL-${VER}-android.apk"
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4

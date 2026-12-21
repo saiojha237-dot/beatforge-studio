@@ -1,7 +1,7 @@
 {
   "name": "beatforge-studio",
   "productName": "BeatForge FL",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "BeatForge FL — macOS 27 Liquid Glass Studio",
   "main": "main.js",
   "author": "saiojha237-dot",
