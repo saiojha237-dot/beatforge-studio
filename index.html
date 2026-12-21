@@ -282,6 +282,11 @@
         <button id="theme-toggle-btn" data-hint="Toggle Dark Obsidian / Light Frosted Daylight Glass" class="glass-btn w-7 h-7 flex items-center justify-center">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
+        <button id="download-open-btn" data-hint="Download BeatForge FL for Mac, Windows & Android or view GitHub" class="glass-btn px-2.5 py-1 text-[11px] font-semibold text-sky-400 border-sky-400/30">Download</button>
+        <a href="https://github.com/saiojha237-dot/beatforge-studio" target="_blank" rel="noopener noreferrer" data-hint="Open BeatForge FL GitHub Repository" class="glass-btn px-2.5 py-1 text-[11px] font-semibold text-sec hover:text-white flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
         <button id="rights-open-btn" data-hint="100% Synthesized Commercial Ownership & Rights Certificate" class="glass-btn px-2.5 py-1 text-[11px] font-semibold text-emerald-400 border-emerald-400/30">100% Rights</button>
         <button id="export-btn" data-hint="Render & Download 16-Bit Stereo WAV Master or Stems" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 text-slate-950 font-bold text-[11px] shadow hover:brightness-110 transition">Export WAV</button>
       </div>
@@ -690,6 +695,23 @@
       <div class="flex gap-2">
         <button id="download-cert-btn" class="flex-1 py-2 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs">Download Rights Certificate (.txt)</button>
         <button id="ok-rights-btn" class="glass-btn px-4 py-2 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="download-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-sky-400">Download BeatForge FL</h3>
+        <button id="close-download-btn" class="glass-btn w-7 h-7">&times;</button>
+      </div>
+      <p class="text-xs text-sec leading-relaxed">Run BeatForge FL in your browser or download the native app for macOS, Windows, and Android from GitHub Releases.</p>
+      <div class="flex flex-col gap-2 text-xs">
+        <a href="https://github.com/saiojha237-dot/beatforge-studio/releases/latest/download/BeatForge.FL-1.0.0-universal.dmg" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 text-slate-950 font-bold text-center">macOS Universal (.dmg)</a>
+        <a href="https://github.com/saiojha237-dot/beatforge-studio/releases/latest/download/BeatForge.FL.Setup.1.0.0.exe" target="_blank" rel="noopener noreferrer" class="glass-btn py-2 px-3 font-semibold text-center">Windows Installer (.exe)</a>
+        <a href="https://github.com/saiojha237-dot/beatforge-studio/releases/latest/download/BeatForge.FL.1.0.0.exe" target="_blank" rel="noopener noreferrer" class="glass-btn py-2 px-3 font-semibold text-center">Windows Portable (.exe)</a>
+        <a href="https://github.com/saiojha237-dot/beatforge-studio/releases/latest/download/BeatForge.FL-1.0.0-android.apk" target="_blank" rel="noopener noreferrer" class="glass-btn py-2 px-3 font-semibold text-emerald-400 border-emerald-400/30 text-center">Android App (.apk)</a>
+        <a href="https://github.com/saiojha237-dot/beatforge-studio" target="_blank" rel="noopener noreferrer" class="glass-btn py-2 px-3 font-semibold text-sec text-center">View Source on GitHub</a>
       </div>
     </div>
   </div>
@@ -1892,7 +1914,7 @@
     document.getElementById('ai-copy-lyrics').onclick = () => { const ta=document.createElement('textarea'); ta.value=document.getElementById('ai-lyrics-out').textContent; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Lyrics copied','success'); };
 
     const bindModal = (o, c, m) => { const el=document.getElementById(m); document.getElementById(o).onclick=()=>{el.classList.remove('hidden');el.classList.add('flex');}; document.getElementById(c).onclick=()=>{el.classList.add('hidden');el.classList.remove('flex');}; };
-    bindModal('export-btn','close-export-btn','export-modal'); bindModal('rights-open-btn','close-rights-btn','rights-modal');
+    bindModal('export-btn','close-export-btn','export-modal'); bindModal('rights-open-btn','close-rights-btn','rights-modal'); bindModal('download-open-btn','close-download-btn','download-modal');
     document.getElementById('ok-rights-btn').onclick = () => document.getElementById('rights-modal').classList.add('hidden');
     document.getElementById('exp-full-btn').onclick = () => exportWAV('full');
     document.getElementById('exp-inst-btn').onclick = () => exportWAV('inst');
