@@ -1,0 +1,8 @@
+{
+  "appId": "com.beatforge.studio",
+  "appName": "BeatForge FL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -9,9 +9,14 @@
   "scripts": {
     "start": "electron .",
     "build:mac": "electron-builder --mac --publish never",
-    "build:win": "electron-builder --win --publish never"
+    "build:win": "electron-builder --win --publish never",
+    "prepare:web": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); fs.copyFileSync('index.html','www/index.html'); fs.copyFileSync('logo.png','www/logo.png');\"",
+    "build:android": "npm run prepare:web && npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleDebug"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8"
   },
