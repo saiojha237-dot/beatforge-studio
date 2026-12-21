@@ -2,7 +2,7 @@
   <img src="logo.png" alt="BeatForge FL Logo" width="120" />
 </p>
 
-<h1 align="center">BeatForge FL — macOS 27 Liquid Glass Studio</h1>
+<h1 align="center">BeatForge Studio</h1>
 
 <p align="center">
   A browser- and desktop-ready DAW &amp; beat-making studio featuring a macOS 27 Liquid Glass UI, FL-style Channel Rack, Piano Roll, 16-Bar Playlist, Pro Mixer, 16-Pad MPC, Vocal Auto-Tune DSP, AI Beat &amp; Lyric Studio, and 16-bit WAV export.
